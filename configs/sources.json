@@ -1,0 +1,90 @@
+{
+  "boundary_version": "post-2025-07-01",
+  "expected_wards": 114,
+  "roads_segmented_by_ward": false,
+  "sources": {
+    "province": "data/Địa giới hành chính và dân số/01_thanh_pho.geojson",
+    "wards": "data/Địa giới hành chính và dân số/02_cap_xa.geojson",
+    "population": "data/Địa giới hành chính và dân số/03_dan_so.geojson",
+    "roads": "data/Giao thông và POI/04_giao_thong_web.geojson",
+    "roads_full": "data/Giao thông và POI/04_giao_thong.geojson",
+    "poi": "data/Giao thông và POI/05_poi.geojson",
+    "companies": "data/Doanh nghiệp/06_doanh_nghiep.geojson"
+  },
+  "fields": {
+    "province": {},
+    "wards": {
+      "ward_code": "ma_xa",
+      "area_km2": "dien_tich_km2",
+      "name": "ten_don_vi",
+      "admin_type": "loai"
+    },
+    "population": {
+      "ward_code": "ma_xa",
+      "population": "dan_so_2025"
+    },
+    "roads": {
+      "name": "ten",
+      "road_class": "loai_duong",
+      "length_m": "chieu_dai_m"
+    },
+    "poi": {
+      "name": "ten",
+      "category": "nhom",
+      "ward_code": "ma_xa",
+      "address": "dia_chi"
+    },
+    "companies": {}
+  },
+  "metadata": {
+    "province": {
+      "source": "Niên giám thống kê 2025 và thống kê đất đai 2025",
+      "collected_at": null,
+      "license": "Phần HDX theo CC BY 3.0 IGO. Xem tài liệu nguồn địa giới.",
+      "coverage": "TP Hải Phòng sau sắp xếp, 114 đơn vị",
+      "method": "Đọc dữ liệu do Quang Anh bàn giao"
+    },
+    "wards": {
+      "source": "Quyết định 19/2025/QĐ-TTg, bản đồ Bộ NN&MT, HDX (FAO/OCHA)",
+      "collected_at": null,
+      "license": "Phần HDX theo CC BY 3.0 IGO. Xem tài liệu nguồn địa giới.",
+      "coverage": "TP Hải Phòng sau sắp xếp, 114 đơn vị",
+      "method": "Đọc dữ liệu do Quang Anh bàn giao"
+    },
+    "population": {
+      "source": "Phụ lục Quyết định 3663/QĐ-UBND, dân số 2025",
+      "collected_at": null,
+      "license": "Phần HDX theo CC BY 3.0 IGO. Xem tài liệu nguồn địa giới.",
+      "coverage": "TP Hải Phòng sau sắp xếp, 114 đơn vị",
+      "method": "Đọc dữ liệu do Quang Anh bàn giao"
+    },
+    "roads": {
+      "source": "© OpenStreetMap contributors / Geofabrik",
+      "collected_at": "2026-12-22",
+      "license": "ODbL 1.0",
+      "coverage": "Dữ liệu có gắn thẻ OSM, không bảo đảm đầy đủ",
+      "method": "Chọn trục chính, phụ, cao tốc, đường sắt và phà"
+    },
+    "roads_full": {
+      "source": "© OpenStreetMap contributors / Geofabrik",
+      "collected_at": "2026-12-22",
+      "license": "ODbL 1.0",
+      "coverage": "Dữ liệu có gắn thẻ OSM, không bảo đảm đầy đủ",
+      "method": "Đoạn đã cắt theo địa giới thành phố"
+    },
+    "poi": {
+      "source": "© OpenStreetMap contributors / Geofabrik",
+      "collected_at": "2026-12-22",
+      "license": "ODbL 1.0",
+      "coverage": "Dữ liệu có gắn thẻ OSM, không bảo đảm đầy đủ",
+      "method": "Điểm và điểm đại diện theo script của Thảo"
+    },
+    "companies": {
+      "source": null,
+      "collected_at": null,
+      "license": null,
+      "coverage": null,
+      "method": null
+    }
+  }
+}

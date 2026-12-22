@@ -1,0 +1,20 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+*.log
+.DS_Store
+coverage/
+backend/data/*
+data/raw/*
+__pycache__/
+*.pyc
+.venv/
+
+# Tài liệu cá nhân và bản xuất cục bộ
+/docs/
+/Tai_lieu_rieng_Cuong*/
+/Huong_dan_Cuong.md
+/HaiPhong_XemThu*.html
+/*.zip
