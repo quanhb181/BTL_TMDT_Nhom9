@@ -1,0 +1,211 @@
+{
+  "sha256_pbf_goc": "b7647a98439bd9a76865d2edaa31385858abfd510b54a167b7bdbeb3c8cfffe3",
+  "lich_su": {
+    "phan_loai_lai": {
+      "place_of_worship": 188,
+      "community_centre": 14,
+      "veterinary": 2
+    },
+    "xoa_nghi_trung": 0,
+    "so_poi_goc": 4166,
+    "sha256_poi_goc": "e42c8f2f96df72bbec02226ad09db0820110c41cebe1ecdeb79243cede391e52",
+    "doi_chieu_id_goc": 4166,
+    "bo_sung": {
+      "node/4571357790": [
+        "amenity",
+        "shelter"
+      ],
+      "way/1594989187": [
+        "craft",
+        "handicraft"
+      ]
+    },
+    "cho_xac_minh": {
+      "way/1594989188": {
+        "addr:subdistrict": "Hai Hung (11257)",
+        "ma_xa_hinh_hoc": "11254"
+      }
+    }
+  },
+  "quyet_dinh": [
+    {
+      "giu": "way/240539265",
+      "tach": "relation/19474639",
+      "xu_ly": "cung_doi_tuong",
+      "can_cu": "Relation chỉ có một thành viên outer là chính way được giữ. Hai điểm đại diện trùng tọa độ, cùng loại và tên chuẩn hóa.",
+      "ten": "vườn hoa chéo",
+      "loai": "garden",
+      "ma_xa": "11689",
+      "xy": [
+        106.69926247707207,
+        20.825679100000002
+      ],
+      "nguon": {
+        "way/240539265": {
+          "version": 3,
+          "tags": {
+            "leisure": "garden",
+            "name": "vườn hoa chéo"
+          },
+          "nodes": [
+            2482660344,
+            2482660333,
+            2482660329,
+            2482660331,
+            2482660335,
+            2482660344
+          ]
+        },
+        "relation/19474639": {
+          "version": 2,
+          "tags": {
+            "garden:type": "public",
+            "leisure": "garden",
+            "name": "Vườn hoa chéo",
+            "type": "multipolygon"
+          },
+          "members": [
+            [
+              "w",
+              240539265,
+              "outer"
+            ]
+          ]
+        },
+        "node/2482660344": {
+          "version": 3,
+          "tags": {},
+          "xy": [
+            106.699235,
+            20.8260228
+          ]
+        },
+        "node/2482660333": {
+          "version": 4,
+          "tags": {},
+          "xy": [
+            106.6995522,
+            20.8253013
+          ]
+        },
+        "node/2482660329": {
+          "version": 4,
+          "tags": {},
+          "xy": [
+            106.6994105,
+            20.8252585
+          ]
+        },
+        "node/2482660331": {
+          "version": 4,
+          "tags": {},
+          "xy": [
+            106.6990922,
+            20.8252794
+          ]
+        },
+        "node/2482660335": {
+          "version": 3,
+          "tags": {},
+          "xy": [
+            106.6990427,
+            20.8253354
+          ]
+        }
+      }
+    },
+    {
+      "giu": "way/1461311678",
+      "tach": "way/1461311679",
+      "xu_ly": "tam_tach",
+      "can_cu": "Hai đường có danh sách node khác nhau, chung node 13401697973, cùng tên, loại và điểm đại diện. Tạm tách để tránh đếm hai lần khi phân tích. Chưa xác nhận trùng.",
+      "ten": "Hospital Cave",
+      "loai": "attraction",
+      "ma_xa": "11914",
+      "xy": [
+        107.020714,
+        20.7703827
+      ],
+      "nguon": {
+        "way/1461311678": {
+          "version": 1,
+          "tags": {
+            "check_date": "2025-12-24",
+            "highway": "footway",
+            "informal": "no",
+            "lit": "yes",
+            "name": "Hospital Cave",
+            "stroller": "no",
+            "tourism": "attraction",
+            "tunnel": "yes",
+            "wheelchair": "no"
+          },
+          "nodes": [
+            13401697969,
+            13401697973,
+            13401697958,
+            13401697963
+          ]
+        },
+        "way/1461311679": {
+          "version": 1,
+          "tags": {
+            "check_date": "2025-12-24",
+            "highway": "footway",
+            "informal": "no",
+            "lit": "yes",
+            "name": "Hospital Cave",
+            "stroller": "no",
+            "tourism": "attraction",
+            "tunnel": "yes",
+            "wheelchair": "no"
+          },
+          "nodes": [
+            13401697973,
+            13401697961
+          ]
+        },
+        "node/13401697969": {
+          "version": 1,
+          "tags": {},
+          "xy": [
+            107.0205796,
+            20.7703315
+          ]
+        },
+        "node/13401697973": {
+          "version": 1,
+          "tags": {},
+          "xy": [
+            107.020714,
+            20.7703827
+          ]
+        },
+        "node/13401697958": {
+          "version": 1,
+          "tags": {},
+          "xy": [
+            107.0207286,
+            20.7703883
+          ]
+        },
+        "node/13401697963": {
+          "version": 1,
+          "tags": {},
+          "xy": [
+            107.0207561,
+            20.7703988
+          ]
+        },
+        "node/13401697961": {
+          "version": 1,
+          "tags": {},
+          "xy": [
+            107.0207387,
+            20.7703191
+          ]
+        }
+      }
+    }
+  ]
+}
