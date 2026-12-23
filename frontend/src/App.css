@@ -1154,3 +1154,78 @@ th svg {
     min-height: 340px;
   }
 }
+/* Market research dashboard */
+dialog.statsDialog {
+  width: min(1080px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+}
+
+.statsSummary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.statsCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid var(--stat-color);
+  border-radius: 12px;
+  background: #f8fafc;
+  min-width: 0;
+}
+
+.statsCard > span {
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.statsCard > strong {
+  font-size: clamp(20px, 2.2vw, 28px);
+  color: #0f172a;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.statsCard > small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.statsDialog .bars > div {
+  grid-template-columns:
+    minmax(76px, 1fr)
+    minmax(60px, 3fr)
+    minmax(96px, auto);
+}
+
+.barNumbers {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.barNumbers small {
+  min-width: 44px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+@media (max-width: 768px) {
+  .statsSummary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .statsCard {
+    padding: 14px;
+  }
+}
