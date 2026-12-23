@@ -1,0 +1,205 @@
+{
+  "population_total": 926587,
+  "population_wards_count": 17,
+  "poi_count": 75,
+  "company_count": 27,
+  "road_length_km": 358.94,
+  "by_ward": [
+    {
+      "ward_code": "001",
+      "name": "Xã Tây Bắc",
+      "population": 57651,
+      "poi_count": 5,
+      "company_count": 1,
+      "road_length_km": null
+    },
+    {
+      "ward_code": "002",
+      "name": "Xã Tây Giang",
+      "population": 61386,
+      "poi_count": 4,
+      "company_count": 4,
+      "road_length_km": null
+    },
+    {
+      "ward_code": "003",
+      "name": "Xã Thượng Lâm",
+      "population": 36343,
+      "poi_count": 5,
+      "company_count": 0,
+      "road_length_km": null
+    },
+    {
+      "ward_code": "004",
+      "name": "Phường Tân Thành",
+      "population": 65213,
+      "poi_count": 6,
+      "company_count": 1,
+      "road_length_km": null
+    },
+    {
+      "ward_code": "005",
+      "name": "Xã Tây Nam",
+      "population": 45243,
+      "poi_count": 4,
+      "company_count": 2,
+      "road_length_km": null
+    },
+    {
+      "ward_code": "006",
+      "name": "Xã Bắc Hà",
+      "population": 43363,
+      "poi_count": 3,
+      "company_count": 2,
+      "road_length_km": null
+    },
+    {
+      "ward_code": "007",
+      "name": "Xã Nam An",
+      "population": 48493,
+      "poi_count": 3,
+      "company_count": 1,
+      "road_length_km": null
+    },
+    {
+      "ward_code": "008",
+      "name": "Phường Trung Sơn",
+      "population": 50599,
+      "poi_count": 7,
+      "company_count": 0,
+      "road_length_km": null
+    },
+    {
+      "ward_code": "009",
+      "name": "Xã Bắc Sơn",
+      "population": null,
+      "poi_count": 3,
+      "company_count": 1,
+      "road_length_km": null
+    },
+    {
+      "ward_code": "010",
+      "name": "Phường Đông Hà",
+      "population": 48208,
+      "poi_count": 3,
+      "company_count": 2,
+      "road_length_km": null
+    },
+    {
+      "ward_code": "011",
+      "name": "Xã An Lạc",
+      "population": 66727,
+      "poi_count": 1,
+      "company_count": 1,
+      "road_length_km": null
+    },
+    {
+      "ward_code": "012",
+      "name": "Xã Nam Hải",
+      "population": 64347,
+      "poi_count": 3,
+      "company_count": 2,
+      "road_length_km": null
+    },
+    {
+      "ward_code": "013",
+      "name": "Phường Đông An",
+      "population": 86511,
+      "poi_count": 4,
+      "company_count": 3,
+      "road_length_km": null
+    },
+    {
+      "ward_code": "014",
+      "name": "Phường Hải Sơn",
+      "population": 20527,
+      "poi_count": 3,
+      "company_count": 1,
+      "road_length_km": null
+    },
+    {
+      "ward_code": "015",
+      "name": "Xã Nam Phong",
+      "population": 62988,
+      "poi_count": 2,
+      "company_count": 0,
+      "road_length_km": null
+    },
+    {
+      "ward_code": "016",
+      "name": "Phường Đông Bắc",
+      "population": 46491,
+      "poi_count": 7,
+      "company_count": 3,
+      "road_length_km": null
+    },
+    {
+      "ward_code": "017",
+      "name": "Phường Cửa Biển",
+      "population": 54454,
+      "poi_count": 6,
+      "company_count": 2,
+      "road_length_km": null
+    },
+    {
+      "ward_code": "018",
+      "name": "Đặc khu Hải Đảo",
+      "population": 68043,
+      "poi_count": 6,
+      "company_count": 1,
+      "road_length_km": null
+    }
+  ],
+  "poi_by_category": [
+    {
+      "category": "finance",
+      "count": 14
+    },
+    {
+      "category": "transport",
+      "count": 14
+    },
+    {
+      "category": "education",
+      "count": 10
+    },
+    {
+      "category": "other",
+      "count": 10
+    },
+    {
+      "category": "healthcare",
+      "count": 7
+    },
+    {
+      "category": "retail",
+      "count": 7
+    },
+    {
+      "category": "tourism",
+      "count": 7
+    },
+    {
+      "category": "food",
+      "count": 6
+    }
+  ],
+  "company_by_industry": [
+    {
+      "industry": "Bán lẻ",
+      "count": 9
+    },
+    {
+      "industry": "Logistics",
+      "count": 9
+    },
+    {
+      "industry": "Chế biến",
+      "count": 5
+    },
+    {
+      "industry": "Công nghệ",
+      "count": 4
+    }
+  ]
+}

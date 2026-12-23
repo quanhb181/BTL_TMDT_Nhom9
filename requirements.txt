@@ -1,0 +1,30 @@
+# Market Research Hải Phòng — các thư viện cần cài
+# 1. Chạy website bằng Node.js 22.16.0 và npm 10.9.2
+# Dùng npm ci ở từng thư mục. npm đọc package.json và package-lock.json.
+# Từ thư mục gốc trên Windows có thể cài riêng như sau.
+#   npm.cmd --prefix backend ci
+#   npm.cmd --prefix frontend ci
+#
+# Backend
+# express@5.2.1
+# cors@2.8.6
+#
+# Frontend
+# react@19.2.4
+# react-dom@19.2.4
+# lucide-react@0.539.0
+#
+# Công cụ phát triển và kiểm tra frontend
+# vite@7.3.2
+# @vitejs/plugin-react@5.1.4
+# eslint@9.39.2
+# eslint-plugin-react-hooks@5.2.0
+# eslint-plugin-react@7.37.5
+# globals@16.5.0
+#
+# WeMap JS và CSS được trình duyệt tải từ wemap.asia khi có key.
+#
+# 2. Tùy chọn cho người thu thập lại dữ liệu với Python từ 3.10
+#   py -m pip install -r requirements.txt
+# pip chỉ đọc phần Python. Các gói sử dụng là osmium>=4.0,<5 và shapely>=2.0,<3.
+-r "data/Giao thông và POI/requirements.txt"
