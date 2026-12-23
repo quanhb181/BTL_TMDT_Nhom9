@@ -1229,3 +1229,240 @@ dialog.statsDialog {
     padding: 14px;
   }
 }
+/* Selected ward comparison */
+.wardCompare {
+  margin: 28px 0;
+  padding: 22px;
+  border: 1px solid #dbe5e8;
+  border-radius: 14px;
+  background: #f8fafc;
+}
+
+.compareHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.compareHeader h3 {
+  margin: 0;
+}
+
+.compareCount {
+  padding: 6px 12px;
+  color: #0f766e;
+  background: #ccfbf1;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.wardCompare label {
+  display: block;
+  margin: 16px 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.wardCompare select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #334155;
+}
+
+.compareTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.compareTag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: white;
+  border: 1px solid #dbe5e8;
+  font-size: 13px;
+}
+
+.compareTag i {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--ward-color);
+}
+
+.compareTag button,
+.clearCompare {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.compareEmpty {
+  padding: 28px 16px;
+  text-align: center;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  color: #64748b;
+}
+
+.compareCharts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.compareMetric {
+  padding: 18px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.compareMetric h4 {
+  margin: 0 0 18px;
+  color: #1e293b;
+}
+
+.compareBarRow {
+  margin-bottom: 16px;
+}
+
+.compareBarLabel {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 7px;
+  font-size: 12px;
+}
+
+.compareTrack {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.compareTrack > div {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.compareTable {
+  margin-top: 20px;
+  overflow-x: auto;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.compareTable table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.compareTable th,
+.compareTable td {
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: right;
+}
+
+.compareTable th:first-child,
+.compareTable td:first-child {
+  text-align: left;
+}
+
+.compareNote {
+  font-size: 12px;
+  color: #64748b;
+}
+
+@media (max-width: 768px) {
+  .compareCharts {
+    grid-template-columns: 1fr;
+  }
+
+  .wardCompare {
+    padding: 14px;
+  }
+}
+/* Ward comparison matrix */
+
+.compareTable {
+  margin-top: 16px;
+  overflow-x: auto;
+  border: 1px solid #dbe5e8;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.compareTable table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+}
+
+.compareTable th,
+.compareTable td {
+  padding: 16px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+.compareTable thead th {
+  background: #eef5f5;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.compareTable tbody th {
+  background: #f8fafc;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.compareTable tbody th small {
+  font-size: 11px;
+  font-weight: 400;
+  color: #64748b;
+}
+
+.compareTable tbody td {
+  color: #334155;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.compareTable td.compareBest {
+  background: #ecfdf5;
+  color: #047857;
+  font-weight: 700;
+}
+
+.compareTable tr:last-child th,
+.compareTable tr:last-child td {
+  border-bottom: none;
+}
+
+.compareNote {
+  font-size: 12px;
+  color: #64748b;
+}

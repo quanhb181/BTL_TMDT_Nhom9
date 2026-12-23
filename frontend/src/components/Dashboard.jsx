@@ -1,6 +1,7 @@
 import { X, ArrowUpDown, ExternalLink } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { layers, categoryNames, format } from '../constants/layers'
+import WardCompare from './WardCompare'
 
 export default function Dashboard({ stats: s, filters, manifest: m, show }) {
   const list = [
@@ -192,6 +193,8 @@ export function Dialog({ mode, stats: s, manifest: m, city, close, chooseWard })
                 <Bars list={s?.company_by_industry} field="industry" />
               </>
             )}
+            <WardCompare rows={s?.by_ward ?? []} />
+
             <h3>So sánh các đơn vị</h3>
             <p>Bấm vào tiêu đề cột để xếp giảm dần hoặc chọn tên để xem trên bản đồ.</p>
             <div className="table">
