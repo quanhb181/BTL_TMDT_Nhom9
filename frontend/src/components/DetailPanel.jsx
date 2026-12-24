@@ -1,6 +1,7 @@
 import { X, LocateFixed } from 'lucide-react'
 import { categoryNames, format, layers } from '../constants/layers'
 import { getPoiTypeName, getPoiDisplayName } from '../constants/poiTypes'
+import { getRoadTypeName, getRoadDisplayName } from '../constants/roadTypes'
 
 const roadNames = {
   cao_toc: 'Cao tốc',
@@ -82,7 +83,7 @@ export default function DetailPanel({
     if (k === 'roads')
       attrs = [
         ['Nhóm', roadNames[p.road_group] || p.road_group],
-        ['Loại', p.road_class],
+        ['Loại', getRoadTypeName(p.road_class)],
         ['Mã tuyến', p.route_ref],
         ['Chiều dài đoạn', unit(p.length_m, 'm')],
       ]
@@ -138,7 +139,9 @@ export default function DetailPanel({
           <h3>
             {k === 'poi'
               ? getPoiDisplayName(p)
-              : p.name || p.road_class || 'Chưa có tên'}
+              : k === 'roads'
+                ? getRoadDisplayName(p)
+                : p.name || 'Chưa có tên'}
           </h3>
 
           <dl>
