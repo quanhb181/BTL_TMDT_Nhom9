@@ -1,5 +1,7 @@
 import { X, LocateFixed } from 'lucide-react'
 import { categoryNames, format, layers } from '../constants/layers'
+import { getPoiTypeName, getPoiDisplayName } from '../constants/poiTypes'
+
 const roadNames = {
   cao_toc: 'Cao tốc',
   truc_chinh: 'Trục chính',
@@ -10,14 +12,41 @@ const roadNames = {
   duong_sat: 'Đường sắt',
   pha: 'Phà',
 }
-const quality = { verified: 'Đã kiểm tra', approximate: 'Gần đúng', unknown: 'Chưa xác minh' }
-export default function DetailPanel({ item, feature, manifest: m, close, focus }) {
-  const k = item.layerId,
-    p = feature?.properties
-  const type = layers[k],
-    ward = m?.wards.find((w) => w.ward_code === p?.ward_code)
-  const unit = (v, u) => (v == null ? null : format(v) + ' ' + u)
+
+const quality = {
+  verified: 'Đã kiểm tra',
+  approximate: 'Gần đúng',
+  unknown: 'Chưa xác minh',
+}
+
+export default function DetailPanel({
+  item,
+  feature,
+  manifest: m,
+  stats,
+  statsLoading,
+  filters = {},
+  close,
+  focus,
+}) {
+  const k = item.layerId
+  const p = feature?.properties
+
+  const type = layers[k]
+
+  const ward = m?.wards.find(
+    (w) => w.ward_code === p?.ward_code,
+  )
+
+  const wardStats = stats?.by_ward?.find(
+    (w) => w.ward_code === p?.ward_code,
+  )
+
+  const unit = (v, u) =>
+    v == null ? null : format(v) + ' ' + u
+
   let attrs = []
+
   if (p) {
     if (['wards', 'population'].includes(k))
       attrs = [
@@ -25,13 +54,31 @@ export default function DetailPanel({ item, feature, manifest: m, close, focus }
         ['Dân số', unit(p.population, 'người')],
         ['Diện tích', unit(p.area_km2, 'km²')],
         ['Mật độ', unit(p.population_density, 'người/km²')],
+        [
+          filters.category
+            ? 'POI theo bộ lọc'
+            : 'Số lượng POI',
+          statsLoading
+            ? 'Đang tải…'
+            : unit(wardStats?.poi_count, 'điểm'),
+        ],
+        [
+          filters.industry
+            ? 'Doanh nghiệp theo bộ lọc'
+            : 'Doanh nghiệp',
+          statsLoading
+            ? 'Đang tải…'
+            : unit(wardStats?.company_count, 'cơ sở'),
+        ],
       ]
+
     if (k === 'province')
       attrs = [
         ['Cấp xã', m.wards.length],
         ['Diện tích', unit(p.area_km2, 'km²')],
         ['Dân số TB 2025', unit(p.population_average_2025, 'người')],
       ]
+
     if (k === 'roads')
       attrs = [
         ['Nhóm', roadNames[p.road_group] || p.road_group],
@@ -39,14 +86,16 @@ export default function DetailPanel({ item, feature, manifest: m, close, focus }
         ['Mã tuyến', p.route_ref],
         ['Chiều dài đoạn', unit(p.length_m, 'm')],
       ]
+
     if (k === 'poi')
-      attrs = [
-        ['Nhóm', categoryNames[p.category]],
-        ['Loại', p.poi_type],
-        ['Đơn vị', ward?.name],
-        ['Mã xã', p.ward_code],
-        ['Địa chỉ', p.address],
-      ]
+    attrs = [
+      ['Nhóm', categoryNames[p.category]],
+      ['Loại', getPoiTypeName(p.poi_type)],
+      ['Đơn vị', ward?.name],
+      ['Mã xã', p.ward_code],
+      ['Địa chỉ', p.address],
+    ]
+
     if (k === 'companies')
       attrs = [
         ['Ngành', p.industry],
@@ -55,6 +104,7 @@ export default function DetailPanel({ item, feature, manifest: m, close, focus }
         ['Địa chỉ', p.address],
         ['Tọa độ', quality[p.coord_quality]],
       ]
+
     if (feature.geometry.type === 'Point')
       attrs.push([
         'Kinh, vĩ độ',
@@ -64,18 +114,33 @@ export default function DetailPanel({ item, feature, manifest: m, close, focus }
           .join(', '),
       ])
   }
+
   return (
     <div className="details">
-      <div className="eyebrow" style={{ color: type.color }}>
+      <div
+        className="eyebrow"
+        style={{ color: type.color }}
+      >
         <type.Icon size={17} />
+
         {type.title}
-        <button aria-label="Đóng chi tiết" onClick={close}>
+
+        <button
+          aria-label="Đóng chi tiết"
+          onClick={close}
+        >
           <X size={18} />
         </button>
       </div>
+
       {p ? (
         <>
-          <h3>{p.name || p.poi_type || p.road_class || 'Chưa có tên'}</h3>
+          <h3>
+            {k === 'poi'
+              ? getPoiDisplayName(p)
+              : p.name || p.road_class || 'Chưa có tên'}
+          </h3>
+
           <dl>
             {attrs.map(([label, v]) => (
               <div key={label}>
@@ -84,10 +149,17 @@ export default function DetailPanel({ item, feature, manifest: m, close, focus }
               </div>
             ))}
           </dl>
+
           <small>
-            {p.source || m?.layers[k].source || 'Chưa ghi nguồn'} · {p.id}
+            {p.source ||
+              m?.layers[k].source ||
+              'Chưa ghi nguồn'} · {p.id}
           </small>
-          <button className="focus" onClick={focus}>
+
+          <button
+            className="focus"
+            onClick={focus}
+          >
             <LocateFixed size={16} />
             Đưa vào giữa bản đồ
           </button>

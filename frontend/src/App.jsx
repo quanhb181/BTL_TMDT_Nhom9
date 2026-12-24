@@ -196,12 +196,15 @@ export default function App() {
             />
             {selection && (
               <DetailPanel
-                item={selection}
-                feature={chosen}
-                manifest={m}
-                close={() => select(null)}
-                focus={() => move(selection)}
-              />
+              item={selection}
+              feature={chosen}
+              manifest={m}
+              stats={stats.loading || stats.error ? null : stats.value}
+              statsLoading={stats.loading}
+              filters={filters}
+              close={() => select(null)}
+              focus={() => move(selection)}
+            />
             )}
             {(error || mapMessage || message || loading) && (
               <div className="notice" role="status">
