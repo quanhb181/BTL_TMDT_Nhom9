@@ -1,0 +1,227 @@
+﻿id_nguon,ten_osm,ten,loai,nhom_nganh,nganh_nghe,mst
+osm/relation/19312632,Công ty Cổ phần Sản xuất và Kinh doanh VinFast,"Công ty Cổ phần Sản xuất, Đầu tư và Phát triển Tương Lai (nhà máy VinFast Hải Phòng)",cong_ty,Sản xuất - Công nghiệp,"Sản xuất ô tô, xe máy điện",0107894416
+osm/way/241198354,Cảng Đình Vũ,Công ty Cổ phần Đầu tư và Phát triển Cảng Đình Vũ,cong_ty,Logistics - Vận tải,Khai thác cảng biển,0200511481
+osm/way/631153204,Công ty Đóng tàu Phà Rừng,Công ty Đóng tàu Phà Rừng,cong_ty,Sản xuất - Công nghiệp,Đóng và sửa chữa tàu,
+osm/way/549914182,Nhà máy Nhiệt điện Phả Lại,Công ty Cổ phần Nhiệt điện Phả Lại,cong_ty,Năng lượng - Môi trường,Sản xuất điện,0800296853
+osm/way/241199242,Cảng Hải Phòng,Công ty Cổ phần Cảng Hải Phòng (khu cảng chính),co_so,Logistics - Vận tải,Khai thác cảng biển,0200236845
+osm/way/240674454,VP Cảng Hải Phòng,Công ty Cổ phần Cảng Hải Phòng (văn phòng),cong_ty,Logistics - Vận tải,Khai thác cảng biển,0200236845
+osm/way/240775767,Cảng Chùa Vẽ,Cảng Chùa Vẽ (Công ty Cổ phần Cảng Hải Phòng),co_so,Logistics - Vận tải,Khai thác cảng biển,0200236845
+osm/way/631139675,Nhà máy Đóng tàu Nam Triệu,Công ty TNHH MTV Đóng tàu Nam Triệu,cong_ty,Sản xuất - Công nghiệp,Đóng và sửa chữa tàu,0200158227
+osm/way/329108254,Nhà máy xi măng Chinfon,Công ty Xi măng Chinfon,cong_ty,Sản xuất - Công nghiệp,Sản xuất xi măng,0200110200
+osm/way/1086826149,Nhà máy Nhiệt điện Hải Dương 1,Nhà máy Nhiệt điện Hải Dương (JAKS),cong_ty,Năng lượng - Môi trường,Sản xuất điện,
+osm/way/549889773,Nhà máy nhiệt điện Hải Phòng,Công ty Cổ phần Nhiệt điện Hải Phòng,cong_ty,Năng lượng - Môi trường,Sản xuất điện,0200493225
+osm/way/648531621,Công ty Xi măng VICEM Hoàng Thạch,Công ty TNHH MTV Xi măng Vicem Hoàng Thạch,cong_ty,Sản xuất - Công nghiệp,Sản xuất xi măng,0800004797
+osm/way/1236492841,Tổng Công ty Xi măng Hải Phòng (VICEM),Công ty TNHH MTV Xi măng Vicem Hải Phòng,cong_ty,Sản xuất - Công nghiệp,Sản xuất xi măng,0200155219
+osm/way/242171901,Công ty xăng dầu khu vực III-Petrolimex Hải Phòng,Công ty TNHH MTV Petrolimex Hải Phòng,cong_ty,Năng lượng - Môi trường,Kinh doanh xăng dầu,0200120833
+osm/way/1270140965,PEGATRON Viet Nam,Công ty TNHH Pegatron Việt Nam,cong_ty,Sản xuất - Công nghiệp,Sản xuất điện tử,
+osm/relation/12582730,Cảng Lạch Huyện,Cảng Lạch Huyện,cong_ty,Logistics - Vận tải,Khai thác cảng biển,
+osm/way/916477948,Công ty TNHH LG Display Việt Nam Hải Phòng,Công ty TNHH LG Display Việt Nam Hải Phòng,cong_ty,Sản xuất - Công nghiệp,Sản xuất màn hình,
+osm/way/916477944,LG Innotek Vietnam Haiphong,Công ty TNHH LG Innotek Việt Nam Hải Phòng,cong_ty,Sản xuất - Công nghiệp,"Sản xuất mô-đun camera, linh kiện điện tử",
+osm/node/6426198494,Công ty TNHH LG ELECTRONICS Việt Nam Hải Phòng,Công ty TNHH LG Electronics Việt Nam Hải Phòng,cong_ty,Sản xuất - Công nghiệp,"Sản xuất điện tử, điện gia dụng",0201311397
+osm/way/631036812,Damen Song Cam,Công ty TNHH Đóng tàu Damen Sông Cấm,cong_ty,Sản xuất - Công nghiệp,Đóng tàu,
+osm/way/631029734,Bridgestone,Công ty TNHH Sản xuất Lốp xe Bridgestone Việt Nam,cong_ty,Sản xuất - Công nghiệp,Sản xuất lốp xe,
+osm/way/384635218,Nhà máy Nhựa Tiền Phong,Công ty Cổ phần Nhựa Thiếu niên Tiền Phong (nhà máy Dương Kinh),co_so,Sản xuất - Công nghiệp,Sản xuất ống nhựa,0200167782
+osm/way/1328293936,Nhà máy Ford Hải Dương,Công ty TNHH Ford Việt Nam (nhà máy Hải Dương),co_so,Sản xuất - Công nghiệp,Lắp ráp ô tô,0800006882
+osm/way/240775768,Cảng VICOSHIP,Cảng Viconship (Công ty Cổ phần Container Việt Nam),co_so,Logistics - Vận tải,Khai thác cảng container,0200453688
+osm/way/240590355,Nhà máy nước An Dương,Xí nghiệp Sản xuất nước An Dương (Cấp nước Hải Phòng),co_so,Năng lượng - Môi trường,Sản xuất nước sạch,0200171274-004
+osm/way/241998939,Cảng Đoạn Xá,Công ty Cổ phần Cảng Đoạn Xá,cong_ty,Logistics - Vận tải,Khai thác cảng biển,0200443827
+osm/way/240892497,Nam Hai Port,Công ty Cổ phần Cảng Nam Hải,cong_ty,Logistics - Vận tải,Khai thác cảng biển,
+osm/way/673726462,Lilama 69.3,Công ty Cổ phần Lilama 69-3,cong_ty,Xây dựng - Bất động sản,"Lắp máy, xây dựng công nghiệp",0800001972
+osm/way/1283892111,Lilama 69.3,Công ty Cổ phần Lilama 69-3 (xưởng Tứ Kỳ),co_so,Sản xuất - Công nghiệp,"Chế tạo thiết bị, kết cấu thép",0800001972
+osm/way/1283890805,Lilama 10,Công ty Cổ phần Lilama 10 (nhà máy chế tạo),co_so,Sản xuất - Công nghiệp,"Chế tạo thiết bị, kết cấu thép",5400101273
+osm/way/240742022,Công ty Cổ phần Ắc quy Tia Sáng,Công ty Cổ phần Ắc quy Tia Sáng,cong_ty,Sản xuất - Công nghiệp,Sản xuất ắc quy,0200168458
+osm/way/240893799,Nhà máy thép Đình Vũ,Công ty Cổ phần Thép Đình Vũ,cong_ty,Sản xuất - Công nghiệp,Sản xuất thép,
+osm/way/1328293931,Công ty Cổ phần Giày Cẩm Bình,Công ty Cổ phần Giày Cẩm Bình,cong_ty,Sản xuất - Công nghiệp,Sản xuất giày,
+osm/way/241105955,Công ty cổ phần cáp điện và hệ thống LS-Vina,Công ty Cổ phần Cáp điện và Hệ thống LS-Vina,cong_ty,Sản xuất - Công nghiệp,Sản xuất cáp điện,0200117005
+osm/way/240512894,Công ty 189 Bộ QP,Công ty TNHH MTV Đóng tàu 189,cong_ty,Sản xuất - Công nghiệp,Đóng tàu,
+osm/way/241076726,DĐóng Tàu X46,Đóng tàu X46 (Hải quân),cong_ty,Sản xuất - Công nghiệp,Đóng và sửa chữa tàu,
+osm/way/1458083417,warehouse_MaerskLogisticsHaiPhong stories 1,Kho Maersk Logistics Hải Phòng,co_so,Logistics - Vận tải,"Kho bãi, logistics",
+osm/way/1458084416,warehouse_NipponExpress'sHaiPhongLogisticsCenter stories 1,Kho Nippon Express Hải Phòng,co_so,Logistics - Vận tải,"Kho bãi, logistics",0302065148
+osm/way/1360578976,warehouse_JDHaiPhong stories 1,Kho JD Hải Phòng,co_so,Logistics - Vận tải,"Kho bãi, logistics",
+osm/way/1458086127,warehouse_KhobaiVietfracht stories 1,Kho bãi Vietfracht Hải Phòng,co_so,Logistics - Vận tải,"Kho bãi, logistics",
+osm/way/1448533863,Chi nhánh Sản xuất nước Cẩm Thượng,Chi nhánh Sản xuất nước Cẩm Thượng (Nước sạch Hải Dương),co_so,Năng lượng - Môi trường,Sản xuất nước sạch,0800001348
+osm/node/2550835891,Nhà máy phân bón DAP,Công ty Cổ phần DAP - Vinachem,cong_ty,Sản xuất - Công nghiệp,Sản xuất phân bón,0200827051
+osm/node/2550835892,Nhà máy xơ sợi PVTEX,Công ty Cổ phần Hóa dầu và Xơ sợi Việt Nam - VNPOLY (nhà máy xơ sợi Đình Vũ),co_so,Sản xuất - Công nghiệp,Sản xuất xơ sợi,
+osm/way/241127674,Công ty Cổ phần Vận tải biển Việt Nam,Công ty Cổ phần Vận tải biển Việt Nam (VOSCO),cong_ty,Logistics - Vận tải,Vận tải biển,0200106490
+osm/way/1270284514,Trụ sở Vinaship,Công ty Cổ phần Vận tải biển Vinaship,cong_ty,Logistics - Vận tải,Vận tải biển,0200119965
+osm/way/1252962396,Công ty cổ phần MATEXIM Hải Phòng,Công ty Cổ phần Matexim Hải Phòng,cong_ty,Thương mại - Bán lẻ,"Kinh doanh vật tư, thiết bị",0200575118
+osm/way/1548595155,Điện lực Hải Phòng,Điện lực Hải Phòng,cong_ty,Năng lượng - Môi trường,Phân phối điện,
+osm/way/858175481,Công Ty TNHH MTV Điện Lực Hải Dương,Điện lực Hải Dương,cong_ty,Năng lượng - Môi trường,Phân phối điện,
+osm/way/240659354,Sân bay quốc tế Cát Bi,Cảng hàng không quốc tế Cát Bi (ACV),co_so,Logistics - Vận tải,Khai thác cảng hàng không,0311638525
+osm/way/240509467,Điện cơ Hải Phòng,Công ty Cổ phần Điện cơ Hải Phòng,cong_ty,Sản xuất - Công nghiệp,"Sản xuất quạt điện, thiết bị điện",0200580118
+osm/way/241125814,PV Oil Hải Phòng,PV Oil Hải Phòng,co_so,Năng lượng - Môi trường,Kinh doanh xăng dầu,0305795054
+osm/way/1237749516,Công ty TNHH MTV Hoa tiêu hàng hải khu vực II,Công ty TNHH MTV Hoa tiêu hàng hải khu vực II,cong_ty,Logistics - Vận tải,Hoa tiêu hàng hải,
+osm/way/1270284513,Khu Xử lý chất thải rắn Đình Vũ,Khu xử lý chất thải rắn Đình Vũ (URENCO Hải Phòng),cong_ty,Năng lượng - Môi trường,Xử lý chất thải,
+osm/way/241087950,TOTAL GAS HẢI PHÒNG,TotalEnergies Gas Hải Phòng,cong_ty,Năng lượng - Môi trường,Kinh doanh khí hóa lỏng,
+osm/node/9220564575,Công ty TNHH Gas Petrolimex Hải Phòng,Công ty TNHH Gas Petrolimex Hải Phòng,cong_ty,Năng lượng - Môi trường,Kinh doanh khí hóa lỏng,0200622262
+osm/way/240776144,kho gas petrolimex,Kho gas Petrolimex Hải Phòng,co_so,Năng lượng - Môi trường,Kinh doanh khí hóa lỏng,0200622262
+osm/way/241797018,Nhà máy bia Hải Phòng,Công ty Cổ phần Bia Hà Nội - Hải Phòng,cong_ty,Sản xuất - Công nghiệp,Sản xuất bia,0200153370
+osm/way/242019484,Công ty dịch vụ dầu khí PTSC,Công ty Dịch vụ dầu khí PTSC Hải Phòng,co_so,Logistics - Vận tải,"Dịch vụ dầu khí, cảng biển",
+osm/way/1189100863,Aeon Mall Hải Phòng - Lê Chân,AEON MALL Hải Phòng Lê Chân,co_so,Thương mại - Bán lẻ,Trung tâm thương mại,0311241512
+osm/way/1579029990,AEON Hải Dương,AEON Hải Dương,co_so,Thương mại - Bán lẻ,Trung tâm thương mại,0311241512
+osm/way/241059428,GO! Hải Phòng,GO! Hải Phòng,co_so,Thương mại - Bán lẻ,Đại siêu thị,
+osm/node/6366494799,Big C,GO!/Big C Hải Dương,co_so,Thương mại - Bán lẻ,Đại siêu thị,
+osm/way/240654940,Mega Market Hải Phòng,MM Mega Market Hải Phòng,co_so,Thương mại - Bán lẻ,Trung tâm bán buôn,0302249586
+osm/node/6966061908,Co-op Mart Hải Phòng,Co.opmart Hải Phòng,co_so,Thương mại - Bán lẻ,Siêu thị,
+osm/way/1437122173,Vincom Mega Mall Vũ Yên,Vincom Mega Mall Vũ Yên,co_so,Thương mại - Bán lẻ,Trung tâm thương mại,0105850244
+osm/node/6367775731,Vincom Plaza Imperia,Vincom Plaza Imperia,co_so,Thương mại - Bán lẻ,Trung tâm thương mại,0105850244
+osm/way/743217231,Vincom Plaza Lê Thánh Tông,Vincom Plaza Lê Thánh Tông,co_so,Thương mại - Bán lẻ,Trung tâm thương mại,0105850244
+osm/way/616916941,Vincom+ Chí Linh,Vincom+ Chí Linh,co_so,Thương mại - Bán lẻ,Trung tâm thương mại,0105850244
+osm/node/2447240038,BRGMart,BRGMart Hải Phòng,co_so,Thương mại - Bán lẻ,Siêu thị,
+osm/way/1297600015,Siêu thị Lanchi Mart Chí Linh,Lan Chi Mart Chí Linh,co_so,Thương mại - Bán lẻ,Siêu thị,
+osm/way/1175766946,TTTM Chợ Sắt,Trung tâm thương mại Chợ Sắt,co_so,Thương mại - Bán lẻ,Trung tâm thương mại,
+osm/way/1387931000,Apec Mall,Apec Mall Hải Dương,co_so,Thương mại - Bán lẻ,Trung tâm thương mại,
+osm/node/7132957586,WinMart,WinMart Hải Phòng,co_so,Thương mại - Bán lẻ,Siêu thị,0104918404
+osm/node/11176966754,WinMart,WinMart An Lão,co_so,Thương mại - Bán lẻ,Siêu thị,0104918404
+osm/way/1188490994,Media Mart,MediaMart Hải Phòng,co_so,Thương mại - Bán lẻ,Bán lẻ điện máy,0102516308
+osm/way/1189319811,Siêu thị Điện máy HC,Siêu thị Điện máy HC Hải Phòng,co_so,Thương mại - Bán lẻ,Bán lẻ điện máy,
+osm/node/6366494802,Nguyenkim,Nguyễn Kim Hải Phòng,co_so,Thương mại - Bán lẻ,Bán lẻ điện máy,0302286281-079
+osm/way/1395932810,Điện máy XANH,Điện máy XANH Kiến An,co_so,Thương mại - Bán lẻ,Bán lẻ điện máy,0303217354
+osm/node/12848147401,Thế giới di động,Thế Giới Di Động Hải Dương,co_so,Thương mại - Bán lẻ,Bán lẻ điện thoại,
+osm/way/1395932811,Hoàng Hà Mobile,Hoàng Hà Mobile Kiến An,co_so,Thương mại - Bán lẻ,Bán lẻ điện thoại,0106713191
+osm/node/7555065693,Viettel Store,Viettel Store Chí Linh,co_so,Thương mại - Bán lẻ,"Bán lẻ điện thoại, viễn thông",0100109106
+osm/way/1188490996,Mobifone Ngô Quyền,MobiFone Ngô Quyền,co_so,Công nghệ - Viễn thông,Viễn thông,0100686209
+osm/way/240474940,Toyota Hải Phòng,Toyota Hải Phòng,co_so,Thương mại - Bán lẻ,Đại lý ô tô,
+osm/way/1188016704,BMW Hải Phòng,BMW Hải Phòng,co_so,Thương mại - Bán lẻ,Đại lý ô tô,
+osm/way/242170641,KIA moto,KIA Hải Phòng,co_so,Thương mại - Bán lẻ,Đại lý ô tô,
+osm/node/12908669201,Nissan,Nissan Hải Phòng,co_so,Thương mại - Bán lẻ,Đại lý ô tô,
+osm/node/12908669101,Vinfast,VinFast Hải Phòng (showroom),co_so,Thương mại - Bán lẻ,Đại lý ô tô,
+osm/way/1180039932,Honda Thủy Nguyên,Honda Ô tô Hải Phòng - Thủy Nguyên,co_so,Thương mại - Bán lẻ,Đại lý ô tô,
+osm/node/12848147201,Hyundai,Hyundai Hải Dương,co_so,Thương mại - Bán lẻ,Đại lý ô tô,
+osm/node/12848147101,Peugeot,Peugeot Hải Dương,co_so,Thương mại - Bán lẻ,Đại lý ô tô,
+osm/node/14262986701,THACO auto,THACO AUTO Hải An,co_so,Thương mại - Bán lẻ,Đại lý ô tô,
+osm/way/679648515,Hilton Hai Phong,Khách sạn Hilton Hải Phòng,co_so,Du lịch - Lưu trú - Ăn uống,Khách sạn,
+osm/way/1212196977,Melia Vinpearl Hotel Imperia,Khách sạn Meliá Vinpearl Hải Phòng Rivera,co_so,Du lịch - Lưu trú - Ăn uống,Khách sạn,4200456848
+osm/way/680133172,Mercure Haiphong,Khách sạn Mercure Hải Phòng,co_so,Du lịch - Lưu trú - Ăn uống,Khách sạn,
+osm/way/1175465610,Nikko Hải Phòng,Khách sạn Nikko Hải Phòng,co_so,Du lịch - Lưu trú - Ăn uống,Khách sạn,
+osm/way/1175465609,Roygent Parks Hải Phòng,Roygent Parks Hải Phòng,co_so,Du lịch - Lưu trú - Ăn uống,"Khách sạn, căn hộ dịch vụ",
+osm/way/737465374,Pullman Trần Phú,Khách sạn Pullman Hải Phòng Grand Hotel,co_so,Du lịch - Lưu trú - Ăn uống,Khách sạn,
+osm/way/1124706331,Wink Hải Phòng,Khách sạn Wink Hải Phòng,co_so,Du lịch - Lưu trú - Ăn uống,Khách sạn,
+osm/way/1484006518,Wyndham,Khách sạn Wyndham Đồ Sơn,co_so,Du lịch - Lưu trú - Ăn uống,Khách sạn,
+osm/way/636701257,Catba Island Resort & Spa,Catba Island Resort & Spa,co_so,Du lịch - Lưu trú - Ăn uống,Khu nghỉ dưỡng,
+osm/node/2147600360,Monkey Island Resort,Monkey Island Resort,co_so,Du lịch - Lưu trú - Ăn uống,Khu nghỉ dưỡng,
+osm/node/6961397204,HÒN DẤU RESORT,Khu du lịch quốc tế Hòn Dấu,co_so,Du lịch - Lưu trú - Ăn uống,Khu nghỉ dưỡng,
+osm/node/13629822092,Khu du lịch Quốc Tế Đồi Rồng - Đồ Sơn,Khu du lịch quốc tế Đồi Rồng,co_so,Du lịch - Lưu trú - Ăn uống,Khu nghỉ dưỡng,
+osm/node/6364661611,Draco Thang Long Hotel,Khách sạn Draco Thăng Long,co_so,Du lịch - Lưu trú - Ăn uống,Khách sạn,
+osm/way/242002428,The Shine Hotel,The Shine Hotel,co_so,Du lịch - Lưu trú - Ăn uống,Khách sạn,
+osm/way/1189319822,Sea Stars,Khách sạn Sea Stars,co_so,Du lịch - Lưu trú - Ăn uống,Khách sạn,
+osm/way/394055691,Pearl River Hotel,Khách sạn Pearl River,co_so,Du lịch - Lưu trú - Ăn uống,Khách sạn,
+osm/way/1195230350,Hôtel Perle d'Orient,Khách sạn Perle d'Orient Cát Bà (MGallery),co_so,Du lịch - Lưu trú - Ăn uống,Khách sạn,
+osm/way/1275458584,Flamingo 1,Flamingo Cát Bà,co_so,Du lịch - Lưu trú - Ăn uống,Khu nghỉ dưỡng,
+osm/node/6045578986,Sea Pearl Hotel & Spa,Khách sạn Sea Pearl Cát Bà,co_so,Du lịch - Lưu trú - Ăn uống,Khách sạn,
+osm/way/1573793174,Draco QK3 Hotel,Khách sạn Draco QK3 Cát Bà,co_so,Du lịch - Lưu trú - Ăn uống,Khách sạn,
+osm/way/746217590,Sân Golf Sông Giá,Sân golf Sông Giá,co_so,Du lịch - Lưu trú - Ăn uống,Sân golf,
+osm/way/1117837123,Vinpearl Golf Haiphong,Vinpearl Golf Hải Phòng,co_so,Du lịch - Lưu trú - Ăn uống,Sân golf,
+osm/node/13629839867,Sân Golf BRG Ruby Tree Hải Phòng,Sân golf BRG Ruby Tree Hải Phòng,co_so,Du lịch - Lưu trú - Ăn uống,Sân golf,
+osm/node/13607166216,Dragon Golf Links,Sân golf Đồi Rồng (Dragon Golf Links),co_so,Du lịch - Lưu trú - Ăn uống,Sân golf,
+osm/way/1182814986,VinWonders Vũ Yên,VinWonders Vũ Yên,co_so,Du lịch - Lưu trú - Ăn uống,Công viên giải trí,4200456848
+osm/node/6361980930,CGV,CGV Thùy Dương Plaza,co_so,Du lịch - Lưu trú - Ăn uống,Rạp chiếu phim,0303675393
+osm/node/8041723089,CGV Vincom Imperia,CGV Vincom Imperia,co_so,Du lịch - Lưu trú - Ăn uống,Rạp chiếu phim,0303675393
+osm/node/8041734585,Rạp chiếu phim CGV,CGV AEON MALL Hải Phòng,co_so,Du lịch - Lưu trú - Ăn uống,Rạp chiếu phim,0303675393
+osm/node/14276451402,GalaxyCinema,Galaxy Cinema Hải Phòng,co_so,Du lịch - Lưu trú - Ăn uống,Rạp chiếu phim,
+osm/way/1124706330,Trung tâm Tiệc cưới Hải Đăng Plaza,Trung tâm Tiệc cưới Hải Đăng Plaza,co_so,Du lịch - Lưu trú - Ăn uống,Nhà hàng tiệc cưới,
+osm/way/1270284525,Trống Đồng Palace,Trống Đồng Palace Hải Phòng,co_so,Du lịch - Lưu trú - Ăn uống,Nhà hàng tiệc cưới,
+osm/way/743187795,Vinmec International Hospital Haiphong,Bệnh viện Đa khoa Quốc tế Vinmec Hải Phòng,cong_ty,Giáo dục - Y tế,Bệnh viện,
+osm/way/240457738,Bệnh viện Đa khoa Quốc tế Hải Phòng,Bệnh viện Đa khoa Quốc tế Hải Phòng,cong_ty,Giáo dục - Y tế,Bệnh viện,
+osm/way/1270284527,Shattuck St. Mary's International School Vietnam,Trường quốc tế Shattuck-St. Mary's,cong_ty,Giáo dục - Y tế,Giáo dục,
+osm/way/1189319823,Bảo Việt,Bảo Việt Hải Phòng,cong_ty,Tài chính - Ngân hàng,Bảo hiểm,
+osm/way/242226546,Bưu Điện Trung Tâm Thành phố Hải Phòng,Bưu điện Trung tâm thành phố Hải Phòng,co_so,Logistics - Vận tải,"Bưu chính, chuyển phát",0102595740
+osm/way/858175503,Bưu điện tỉnh Hải Dương,Bưu điện Hải Dương,co_so,Logistics - Vận tải,"Bưu chính, chuyển phát",0102595740
+osm/node/6378297358,Vinhomes Imperia,Vinhomes Imperia,co_so,Xây dựng - Bất động sản,Bất động sản,0102671977
+osm/node/12799975301,Vinhomes Vũ Yên,Vinhomes Royal Island (Vũ Yên),co_so,Xây dựng - Bất động sản,Bất động sản,0102671977
+osm/node/13388265201,Agribank,Ngân hàng Agribank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100686174
+osm/node/4240568090,Agribank,Ngân hàng Agribank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100686174
+osm/way/241921133,Agribank,Ngân hàng Agribank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100686174
+osm/way/1394457684,Agribank,Ngân hàng Agribank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100686174
+osm/node/2497017042,Agribank,Ngân hàng Agribank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100686174
+osm/node/14276412602,Petrolimex,Cửa hàng xăng dầu Petrolimex,chuoi,Năng lượng - Môi trường,Bán lẻ xăng dầu,0100107370
+osm/node/778791126,Petrolimex,Cửa hàng xăng dầu Petrolimex,chuoi,Năng lượng - Môi trường,Bán lẻ xăng dầu,0100107370
+osm/node/5300285621,Petrolimex,Cửa hàng xăng dầu Petrolimex,chuoi,Năng lượng - Môi trường,Bán lẻ xăng dầu,0100107370
+osm/node/4435521589,Petrolimex,Cửa hàng xăng dầu Petrolimex,chuoi,Năng lượng - Môi trường,Bán lẻ xăng dầu,0100107370
+osm/node/4382759196,Petrolimex,Cửa hàng xăng dầu Petrolimex,chuoi,Năng lượng - Môi trường,Bán lẻ xăng dầu,0100107370
+osm/node/14262993703,BIDV,Ngân hàng BIDV,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100150619
+osm/way/858602488,BIDV,Ngân hàng BIDV,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100150619
+osm/node/2446005795,BIDV,Ngân hàng BIDV,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100150619
+osm/node/2447228395,BIDV,Ngân hàng BIDV,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100150619
+osm/node/880585761,BIDV,Ngân hàng BIDV,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100150619
+osm/node/14068669897,SeABank,Ngân hàng SeABank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0200253985
+osm/node/2497033789,SeABank,Ngân hàng SeABank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0200253985
+osm/node/993197012,SeABank,Ngân hàng SeABank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0200253985
+osm/node/2497459227,SeABank,Ngân hàng SeABank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0200253985
+osm/node/2447276920,Sacombank,Ngân hàng Sacombank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0301103908
+osm/node/11533456835,Sacombank,Ngân hàng Sacombank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0301103908
+osm/node/995293058,Sacombank,Ngân hàng Sacombank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0301103908
+osm/node/2495149202,Sacombank,Ngân hàng Sacombank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0301103908
+osm/node/7555066585,Sacombank,Ngân hàng Sacombank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0301103908
+osm/node/14068669903,Lotteria,Lotteria,chuoi,Du lịch - Lưu trú - Ăn uống,Chuỗi đồ ăn nhanh,
+osm/way/1461267034,Lotteria,Lotteria,chuoi,Du lịch - Lưu trú - Ăn uống,Chuỗi đồ ăn nhanh,
+osm/node/7128182386,Lotteria,Lotteria,chuoi,Du lịch - Lưu trú - Ăn uống,Chuỗi đồ ăn nhanh,
+osm/node/12800310196,MB,Ngân hàng MB,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100283873
+osm/node/2447240001,MB,Ngân hàng MB,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100283873
+osm/way/1188490992,MB,Ngân hàng MB,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100283873
+osm/node/2446005819,MBBank,Ngân hàng MB,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100283873
+osm/node/2447239979,ABBank,Ngân hàng ABBANK,chuoi,Tài chính - Ngân hàng,Ngân hàng,0301412222
+osm/node/11533456837,ACB,Ngân hàng ACB,chuoi,Tài chính - Ngân hàng,Ngân hàng,0301452948
+osm/node/2447239982,ACB,Ngân hàng ACB,chuoi,Tài chính - Ngân hàng,Ngân hàng,0301452948
+osm/way/858602496,ACB,Ngân hàng ACB,chuoi,Tài chính - Ngân hàng,Ngân hàng,0301452948
+osm/node/2447276933,VietinBank,Ngân hàng VietinBank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100111948
+osm/node/7285373494,VietinBank,Ngân hàng VietinBank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100111948
+osm/way/858175499,VietinBank,Ngân hàng VietinBank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100111948
+osm/node/2447240046,VietinBank,Ngân hàng VietinBank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100111948
+osm/node/2495748885,VietinBank,Ngân hàng VietinBank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100111948
+osm/node/14276429703,VPBank,Ngân hàng VPBank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100233583
+osm/node/2447276923,VPBank,Ngân hàng VPBank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100233583
+osm/node/11533456828,VPBank,Ngân hàng VPBank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100233583
+osm/node/2497017039,Vietcombank,Ngân hàng Vietcombank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100112437
+osm/node/2447276926,Vietcombank,Ngân hàng Vietcombank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100112437
+osm/node/7555065887,Vietcombank,Ngân hàng Vietcombank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100112437
+osm/way/242020949,Vietcombank,Ngân hàng Vietcombank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100112437
+osm/way/1229865906,Vietcombank,Ngân hàng Vietcombank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100112437
+osm/node/2487493636,Techcombank,Ngân hàng Techcombank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100230800
+osm/node/2497024406,Techcombank,Ngân hàng Techcombank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100230800
+osm/way/1395932812,Techcombank,Ngân hàng Techcombank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100230800
+osm/node/14276422501,PVOil,Cửa hàng xăng dầu PVOIL,chuoi,Năng lượng - Môi trường,Bán lẻ xăng dầu,0305795054
+osm/node/13676263783,Pv oil,Cửa hàng xăng dầu PVOIL,chuoi,Năng lượng - Môi trường,Bán lẻ xăng dầu,0305795054
+osm/node/2490885436,PV Oil,Cửa hàng xăng dầu PVOIL,chuoi,Năng lượng - Môi trường,Bán lẻ xăng dầu,0305795054
+osm/way/1275466004,Pvoil,Cửa hàng xăng dầu PVOIL,chuoi,Năng lượng - Môi trường,Bán lẻ xăng dầu,0305795054
+osm/node/2496907433,KFC,KFC,chuoi,Du lịch - Lưu trú - Ăn uống,Chuỗi đồ ăn nhanh,
+osm/node/7078049885,KFC,KFC,chuoi,Du lịch - Lưu trú - Ăn uống,Chuỗi đồ ăn nhanh,
+osm/node/6315359285,KFC,KFC,chuoi,Du lịch - Lưu trú - Ăn uống,Chuỗi đồ ăn nhanh,
+osm/node/5309359321,HDBank,Ngân hàng HDBank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0300608092
+osm/node/11031819719,HDBank,Ngân hàng HDBank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0300608092
+osm/node/5608880682,PNJ,PNJ,chuoi,Thương mại - Bán lẻ,Bán lẻ trang sức,0300521758
+osm/node/5608881093,PNJ,PNJ,chuoi,Thương mại - Bán lẻ,Bán lẻ trang sức,0300521758
+osm/node/5608880631,PNJ,PNJ,chuoi,Thương mại - Bán lẻ,Bán lẻ trang sức,0300521758
+osm/node/14081298567,WinMart+,WinMart+,chuoi,Thương mại - Bán lẻ,Cửa hàng tiện lợi,0104918404
+osm/node/14068669915,WinMart+,WinMart+,chuoi,Thương mại - Bán lẻ,Cửa hàng tiện lợi,0104918404
+osm/node/13676609932,WinMart+,WinMart+,chuoi,Thương mại - Bán lẻ,Cửa hàng tiện lợi,0104918404
+osm/node/5609999054,WinMart+,WinMart+,chuoi,Thương mại - Bán lẻ,Cửa hàng tiện lợi,0104918404
+osm/node/14081298568,Highlands Coffee,Highlands Coffee,chuoi,Du lịch - Lưu trú - Ăn uống,Chuỗi cà phê,
+osm/node/6369957288,Highlands Coffee,Highlands Coffee,chuoi,Du lịch - Lưu trú - Ăn uống,Chuỗi cà phê,
+osm/node/13385747701,Highlands Coffee,Highlands Coffee,chuoi,Du lịch - Lưu trú - Ăn uống,Chuỗi cà phê,
+osm/node/13401308886,Circle K,Circle K,chuoi,Thương mại - Bán lẻ,Cửa hàng tiện lợi,
+osm/node/6906298850,Circle K,Circle K,chuoi,Thương mại - Bán lẻ,Cửa hàng tiện lợi,
+osm/node/9685186584,Circle K,Circle K,chuoi,Thương mại - Bán lẻ,Cửa hàng tiện lợi,
+osm/node/9681813036,PVcomBank,Ngân hàng PVcomBank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0101057919
+osm/node/14019718691,Starbucks,Starbucks,chuoi,Du lịch - Lưu trú - Ăn uống,Chuỗi cà phê,
+osm/node/11478594134,Starbucks,Starbucks,chuoi,Du lịch - Lưu trú - Ăn uống,Chuỗi cà phê,
+osm/node/11505383108,VIB,Ngân hàng VIB,chuoi,Tài chính - Ngân hàng,Ngân hàng,0100233488
+osm/node/11533456836,Ngân hàng OCB - PGD Lạch Tray,Ngân hàng OCB,chuoi,Tài chính - Ngân hàng,Ngân hàng,0300852005
+osm/node/12009617194,VRB,Ngân hàng VRB,chuoi,Tài chính - Ngân hàng,Ngân hàng,0102100878
+osm/node/12798987701,Jollibee,Jollibee,chuoi,Du lịch - Lưu trú - Ăn uống,Chuỗi đồ ăn nhanh,
+osm/node/12848147301,Co-op Bank,Ngân hàng Hợp tác xã (Co-opBank),chuoi,Tài chính - Ngân hàng,Ngân hàng,
+osm/node/14072060353,LPBank,Ngân hàng LPBank,chuoi,Tài chính - Ngân hàng,Ngân hàng,6300048638
+osm/node/13388244402,LPBank,Ngân hàng LPBank,chuoi,Tài chính - Ngân hàng,Ngân hàng,6300048638
+osm/node/14065636078,MSB,Ngân hàng MSB,chuoi,Tài chính - Ngân hàng,Ngân hàng,0200124891
+osm/way/1188016623,TPBank,Ngân hàng TPBank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0102744865
+osm/way/1188652065,Saigonbank,Ngân hàng Saigonbank,chuoi,Tài chính - Ngân hàng,Ngân hàng,0300610408
+osm/node/11791779127,"Công ty TNHH Việt Nam Toyodenso, KCN Nam Sách, Thành phố Hải Dương,",Công ty TNHH Việt Nam Toyo Denso,cong_ty,Sản xuất - Công nghiệp,"Sản xuất linh kiện ô tô, xe máy",0800341545
+osm/node/12782141137,"CTY Haeng Sung khu công nghiệp Tràng Duệ,",Công ty TNHH Haengsung Electronics Việt Nam,cong_ty,Sản xuất - Công nghiệp,Sản xuất linh kiện điện tử,
+osm/way/241995257,Công ty cổ phần đồ hộp Hạ Long,Công ty Cổ phần Đồ hộp Hạ Long,cong_ty,Sản xuất - Công nghiệp,Chế biến thực phẩm đóng hộp,0200344752
+osm/node/13451983953,Công ty May Hồ Gươm,Công ty Cổ phần Tập đoàn Hồ Gươm - Chi nhánh Hải Phòng,cong_ty,Sản xuất - Công nghiệp,May mặc,0100100181-006
+osm/node/12816191531,Công Ty Cổ Phần Bê Tông Phan Vũ Hải Dương Quốc Lộ 5,Công ty Cổ phần Bê tông Phan Vũ Hải Dương,cong_ty,Sản xuất - Công nghiệp,Sản xuất cấu kiện bê tông,
+osm/node/2477236500,Công ty cổ phần nhựa Thiếu Niên Tiền Phong,Công ty Cổ phần Nhựa Thiếu niên Tiền Phong,cong_ty,Sản xuất - Công nghiệp,Sản xuất ống nhựa,0200167782
+osm/way/1448533864,Công ty Cổ phần Đá mài Hải Dương,Công ty Cổ phần Đá mài Hải Dương,cong_ty,Sản xuất - Công nghiệp,Sản xuất đá mài,0800285844
+osm/node/13456407394,Công ty Đỉnh Vàng,Công ty TNHH Đỉnh Vàng,cong_ty,Sản xuất - Công nghiệp,Sản xuất giày,0200269921
+osm/node/14081298554,Vietfracht Haiphong,Vietfracht Hải Phòng,cong_ty,Logistics - Vận tải,"Vận tải, logistics",
+osm/way/1387675622,Văn phòng tổng đại lý Prudential,Văn phòng tổng đại lý Prudential Kiến An,cong_ty,Tài chính - Ngân hàng,Bảo hiểm,

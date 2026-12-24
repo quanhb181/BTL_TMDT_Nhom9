@@ -26,5 +26,6 @@
 #
 # 2. Tùy chọn cho người thu thập lại dữ liệu với Python từ 3.10
 #   py -m pip install -r requirements.txt
-# pip chỉ đọc phần Python. Các gói sử dụng là osmium>=4.0,<5 và shapely>=2.0,<3.
+# pip chỉ đọc phần Python. Các gói sử dụng là osmium>=4.0,<5, shapely>=2.0,<3 và requests>=2.31,<3.
 -r "data/Giao thông và POI/requirements.txt"
+-r "data/Doanh nghiệp/requirements.txt"
