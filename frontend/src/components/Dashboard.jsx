@@ -1,6 +1,7 @@
 import { X, ArrowUpDown, ExternalLink } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { layers, categoryNames, format } from '../constants/layers'
+import WardCompare from './WardCompare'
 
 export default function Dashboard({ stats: s, filters, manifest: m, show }) {
   const list = [
@@ -57,20 +58,94 @@ export default function Dashboard({ stats: s, filters, manifest: m, show }) {
   )
 }
 function Bars({ list, field, labels }) {
-  return list?.length ? (
+  const rows = [...(list || [])].sort((a, b) => b.count - a.count)
+
+  const max = Math.max(0, ...rows.map((r) => r.count))
+  const total = rows.reduce((sum, r) => sum + r.count, 0)
+
+  if (!rows.length) {
+    return <p>Chưa có bản ghi theo bộ lọc này.</p>
+  }
+
+  return (
     <div className="bars">
-      {list.map((r, i) => (
-        <div key={i}>
-          <span>{labels?.[r[field]] || r[field] || 'Chưa phân loại'}</span>
-          <i>
-            <b style={{ width: (r.count * 100) / list[0].count + '%' }} />
-          </i>
-          <strong>{format(r.count)}</strong>
+      {rows.map((r, i) => {
+        const width = max > 0 ? (r.count * 100) / max : 0
+        const percent = total > 0 ? (r.count * 100) / total : null
+
+        return (
+          <div key={i}>
+            <span>
+              {labels?.[r[field]] || r[field] || 'Chưa phân loại'}
+            </span>
+
+            <i aria-hidden="true">
+              <b style={{ width: `${width}%` }} />
+            </i>
+
+            <strong className="barNumbers">
+              {format(r.count)}
+              <small>
+                {percent == null
+                  ? '—'
+                  : percent.toLocaleString('vi-VN', {
+                      minimumFractionDigits: 1,
+                      maximumFractionDigits: 1,
+                    }) + '%'}
+              </small>
+            </strong>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+function StatsSummary({ stats: s }) {
+  const items = [
+    {
+      label: 'Dân số cấp xã',
+      value: s?.population_total,
+      unit: 'người',
+      color: layers.population.color,
+    },
+    {
+      label: 'Điểm POI',
+      value: s?.poi_count,
+      unit: 'điểm',
+      color: layers.poi.color,
+    },
+    {
+      label: 'Doanh nghiệp',
+      value: s?.company_count,
+      unit: 'cơ sở',
+      color: layers.companies.color,
+    },
+    {
+      label: 'Giao thông',
+      value: s?.road_length_km,
+      unit: 'km',
+      color: layers.roads.color,
+    },
+  ]
+
+  return (
+    <div className="statsSummary">
+      {items.map((item) => (
+        <div
+          key={item.label}
+          className="statsCard"
+          style={{ '--stat-color': item.color }}
+        >
+          <span>{item.label}</span>
+
+          <strong>{format(item.value)}</strong>
+
+          <small>
+            {item.value == null ? 'Chưa có dữ liệu' : item.unit}
+          </small>
         </div>
       ))}
     </div>
-  ) : (
-    <p>Chưa có bản ghi theo bộ lọc này.</p>
   )
 }
 export function Dialog({ mode, stats: s, manifest: m, city, close, chooseWard }) {
@@ -85,6 +160,7 @@ export function Dialog({ mode, stats: s, manifest: m, city, close, chooseWard })
   return (
     <dialog
       ref={el}
+      className={mode === 'stats' ? 'statsDialog' : undefined}
       onCancel={close}
       onClick={(e) => {
         if (e.target === el.current) close()
@@ -107,6 +183,8 @@ export function Dialog({ mode, stats: s, manifest: m, city, close, chooseWard })
             <p>
               Số liệu thay đổi theo bộ lọc. Bật, tắt lớp chỉ thay đổi những gì hiển thị trên bản đồ.
             </p>
+            <StatsSummary stats={s} />
+
             <h3>Địa điểm đã thu thập</h3>
             <Bars list={s?.poi_by_category} field="category" labels={categoryNames} />
             {m?.layers.companies.available && (
@@ -115,6 +193,8 @@ export function Dialog({ mode, stats: s, manifest: m, city, close, chooseWard })
                 <Bars list={s?.company_by_industry} field="industry" />
               </>
             )}
+            <WardCompare rows={s?.by_ward ?? []} />
+
             <h3>So sánh các đơn vị</h3>
             <p>Bấm vào tiêu đề cột để xếp giảm dần hoặc chọn tên để xem trên bản đồ.</p>
             <div className="table">
