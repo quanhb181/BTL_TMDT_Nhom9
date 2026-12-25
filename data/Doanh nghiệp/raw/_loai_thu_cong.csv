@@ -1,0 +1,74 @@
+﻿id_nguon,ten,ly_do
+osm/way/240475733,CTy Nhựa Tiền Phong,trung_ban_ghi_khac
+osm/way/240589313,Xưởng Cơ Khí,ten_chung_chung
+osm/way/241998429,Nhà máy chế biến thủy sản,ten_chung_chung
+osm/way/654588658,ADD NAME,khong_xac_dinh_duoc_doanh_nghiep
+osm/node/2495831951,Nhà máy nhiệt điện HẢi Phòng,vi_tri_sai
+osm/way/242167104,Nhà máy nước,ten_chung_chung
+osm/way/1385583742,Công ty CPXD Thăng Long 5 - stories 2,trung_ban_ghi_khac
+osm/way/1385583744,Công ty CPXD Thăng Long 2 - stories 1,trung_ban_ghi_khac
+osm/way/1385583745,Công ty CPXD Thăng Long 3 - stories 1,trung_ban_ghi_khac
+osm/way/1385583746,Công ty CPXD Thăng Long 7 - stories 1,trung_ban_ghi_khac
+osm/way/1385583747,Công ty CPXD Thăng Long 8 - stories 2,trung_ban_ghi_khac
+osm/way/1385583749,Công ty CPXD Thăng Long 6 - stories 2,trung_ban_ghi_khac
+osm/way/1385583751,Công ty CPXD Thăng Long 4 - stories 2,trung_ban_ghi_khac
+osm/relation/16942144,Nhà máy Nhiệt điện Hải Phòng,trung_ban_ghi_khac
+osm/node/5250420924,Thuong Duong,khong_xac_dinh_duoc_doanh_nghiep
+osm/node/5250445722,Nam Trung,khong_xac_dinh_duoc_doanh_nghiep
+osm/node/5594207523,Thuong Duong,khong_xac_dinh_duoc_doanh_nghiep
+osm/node/9803427679,Cat Ba Langur Conservation Project office,khong_phai_doanh_nghiep
+osm/node/12781929561,KD1 Lobby,khong_xac_dinh_duoc_doanh_nghiep
+osm/node/12781929563,KD2 Lobby,khong_xac_dinh_duoc_doanh_nghiep
+osm/way/240890012,Ban QL các khu kinh tế HP,khong_phai_doanh_nghiep
+osm/way/241425391,Trung tâm bồi dưỡng chính trị,khong_phai_doanh_nghiep
+osm/way/858446641,Đài PTTH tỉnh Hải Dương,khong_phai_doanh_nghiep
+osm/way/1188491015,Kho bạc Nhà nước Hải Phòng,khong_phai_doanh_nghiep
+osm/way/1252962397,Phòng Bảo vệ,khong_xac_dinh_duoc_doanh_nghiep
+osm/node/14276630701,Lua,khong_xac_dinh_duoc_doanh_nghiep
+osm/way/241081805,hồ,khong_xac_dinh_duoc_doanh_nghiep
+osm/way/241089487,Bãi container Kho CFS,ten_chung_chung
+osm/way/241117757,Tập Thể Chùa Vẽ CTT,khong_xac_dinh_duoc_doanh_nghiep
+osm/way/241125808,xí ngiệp,khong_xac_dinh_duoc_doanh_nghiep
+osm/way/241457645,xí nghiệp QLLDCT,trung_ban_ghi_khac
+osm/way/242186668,HQ,khong_xac_dinh_duoc_doanh_nghiep
+osm/way/242187650,APM,khong_xac_dinh_duoc_doanh_nghiep
+osm/way/242192391,HQ,khong_xac_dinh_duoc_doanh_nghiep
+osm/way/242303114,HQ,khong_xac_dinh_duoc_doanh_nghiep
+osm/way/1468130121,Cụm CN Cao An,khong_phai_doanh_nghiep
+osm/way/1582342600,Vùng vải bãi bồi Thanh Thủy,khong_phai_doanh_nghiep
+osm/way/1582342601,Vùng vải phía Bắc Thanh Sơn,khong_phai_doanh_nghiep
+osm/way/1582342602,Vùng trồng vải Thanh hà,khong_phai_doanh_nghiep
+osm/relation/17013564,"Bến cảng số 3,4,5,6",ngoai_ranh_gioi_xa
+osm/node/2487534330,Kho PLC,kho_bai
+osm/node/2487534331,Khu bể kho 1 - Petrolimex Hải Phòng,kho_bai
+osm/node/2495919865,Kho Container CY CFS,kho_bai
+osm/way/241213949,Tổng kho 3b,kho_bai
+osm/way/241998935,Bãi container VOSCO,kho_bai
+osm/way/241998940,Kho CFS VICONSHIP,kho_bai
+osm/way/242025370,INLACO logisctics Kho Container 1,kho_bai
+osm/way/1184799366,Kho xăng dầu Hải Dương,kho_bai
+osm/way/241089494,Gemadep- Dong Hai Depot,kho_bai
+osm/way/241089496,Inlaco2 Depot,kho_bai
+osm/way/242187437,HaHungHai Depot,kho_bai
+osm/way/242187651,Hưng Đạo Container,kho_bai
+osm/way/242187652,tổng kho phân bón Đình Vũ,kho_bai
+osm/way/242187995,Tan Vu 2,kho_bai
+osm/way/242188590,Bãi Container BienDong Logistics,kho_bai
+osm/way/242188591,Bãi Tasa - Minh Thành,kho_bai
+osm/way/242188592,Logistics Depot Biển Đông,kho_bai
+osm/way/242188593,Kho Đình Vũ - Transmeco,kho_bai
+osm/node/2487497947,Xưởng Sát,ten_khong_co_ten_rieng
+osm/way/241120778,Nhà máy Thủy Tinh,ten_khong_co_ten_rieng
+osm/way/242088829,Cty 204,ten_khong_co_ten_rieng
+osm/way/243517815,Nhà máy Cát bi,ten_khong_co_ten_rieng
+osm/node/2476356962,Công ty vận tải xăng dầu,ten_khong_co_ten_rieng
+osm/node/2476796964,Xí nghiệp thảm,ten_khong_co_ten_rieng
+osm/way/241998404,Công ty TNHH THủy Tinh,ten_khong_co_ten_rieng
+osm/way/241998407,Công ty phát triền nông nghiệp,ten_khong_co_ten_rieng
+osm/way/241999672,Công ty cổ phần xây lắp đầu tư thương mại,ten_khong_co_ten_rieng
+osm/way/244259537,Công ty Vật tư Tàu Thủy,ten_khong_co_ten_rieng
+osm/way/1255510373,Công ty Cổ phần Xây dựng và Kinh doanh Kim khí,ten_khong_co_ten_rieng
+osm/way/1448533866,Nhà máy chế tạo thiết bị Hải Dương,ten_khong_co_ten_rieng
+osm/node/7555065695,Điện lực 22 thái học 2,ten_khong_co_ten_rieng
+osm/way/241081742,công ty kiểm toán năng lượng,ten_khong_co_ten_rieng
+osm/way/241457646,xí nghiệp quản lí lưới điện cao thế,ten_khong_co_ten_rieng

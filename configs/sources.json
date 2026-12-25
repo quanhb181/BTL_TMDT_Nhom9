@@ -34,7 +34,15 @@
       "ward_code": "ma_xa",
       "address": "dia_chi"
     },
-    "companies": {}
+    "companies": {
+      "name": "ten",
+      "address": "dia_chi",
+      "industry": "nhom_nganh",
+      "tax_code": "mst",
+      "ward_code": "ma_xa",
+      "coord_quality": "do_chinh_xac",
+      "updated_at": "ngay_thu_thap"
+    }
   },
   "metadata": {
     "province": {
@@ -80,11 +88,11 @@
       "method": "Điểm và điểm đại diện theo script của Thảo"
     },
     "companies": {
-      "source": null,
-      "collected_at": null,
-      "license": null,
-      "coverage": null,
-      "method": null
+      "source": "© OpenStreetMap contributors",
+      "collected_at": "2026-12-25",
+      "license": "ODbL 1.0",
+      "coverage": "Doanh nghiệp lớn và thương hiệu được chọn, không phải danh sách đầy đủ của thành phố",
+      "method": "Trích OSM từ file Geofabrik, chọn tay, gán mã xã theo tệp 02, đối chiếu mã số thuế qua VietQR. Địa chỉ thiếu được suy gần đúng từ tọa độ và đường gần nhất"
     }
   }
 }
