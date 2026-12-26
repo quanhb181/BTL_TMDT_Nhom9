@@ -87,6 +87,13 @@ test('Giá trị chưa biết và số 0 được phân biệt', () => {
   s.data.wards.features[8].properties.population = 0
   assert.equal(stats(s, { ward_code: '009' }).population_total, 0)
 })
+test('Có dữ liệu doanh nghiệp nhưng không có cơ sở khớp cả hai bộ lọc', () => {
+  const ward_code = '001'
+  const industry = 'Bán lẻ'
+  assert.ok(stats(demo, { ward_code }).company_count > 0)
+  assert.ok(stats(demo, { industry }).company_count > 0)
+  assert.equal(stats(demo, { ward_code, industry }).company_count, 0)
+})
 test('Phát hiện điểm ngoài, biên, lỗ và đảo', () => {
   const ring = (x, y, size) => [
     [x, y],
@@ -136,7 +143,7 @@ test('Nhập doanh nghiệp, gán mã qua tọa độ và giữ mã số thuế 
   assert.equal(f.industry, 'Vận tải')
 })
 test(
-  'Đối chiếu bản bàn giao ngày 22/12/2026',
+  'Đối chiếu bộ dữ liệu tích hợp ngày 25/12/2026',
   { skip: !existsSync(join(dir, 'manifest.json')) || !process.env.HP_BASELINE },
   () => {
     const s = loadSnapshot(dir),
@@ -145,7 +152,11 @@ test(
     assert.equal(a.population_wards_count, 114)
     assert.equal(a.poi_count, 4168)
     assert.equal(a.by_ward.filter((x) => x.poi_count > 0).length, 104)
-    assert.equal(a.company_count, null)
+    assert.equal(a.company_count, 224)
+    assert.equal(s.data.companies.features.length, 224)
+    assert.equal(s.manifest.layers.companies.available, true)
+    assert.equal(s.manifest.industries.length, 9)
+    assert.equal(a.by_ward.filter((x) => x.company_count > 0).length, 37)
     assert.equal(s.data.roads.features.length, 101637)
     assert.equal(a.road_length_km, 21473.997)
     assert.equal(answer(s, '/layers/roads', { overview: '1' }).data.features.length, 6107)
