@@ -157,7 +157,7 @@ h2 {
 .lookup input::placeholder {
   color: #71818e;
 }
-.results {
+.hp-search-results {
   position: absolute;
   top: calc(100% + 9px);
   width: 100%;
@@ -170,10 +170,10 @@ h2 {
   overflow: auto;
   border: 1px solid var(--line);
 }
-.results p {
+.hp-search-results p {
   padding: 14px;
 }
-.results button {
+.hp-search-results button {
   display: flex;
   align-items: center;
   width: 100%;
@@ -184,11 +184,11 @@ h2 {
   color: #1c3343;
   font-weight: 600;
 }
-.results button:hover,
-.results button:focus {
+.hp-search-results button:hover,
+.hp-search-results button:focus {
   background: #eff8f7;
 }
-.results small {
+.hp-search-results small {
   font-weight: 400;
   margin-top: 4px;
 }
