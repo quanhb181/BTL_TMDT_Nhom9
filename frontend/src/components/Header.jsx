@@ -55,7 +55,7 @@ export default function Header({ query, onQuery, results, choose, manifest, help
           </button>
         )}
         {open && query.trim() && (
-          <div className="results">
+          <div className="hp-search-results">
             {results.loading || results.error || !results.value?.length ? (
               <p>
                 {results.error || (results.loading ? 'Đang tìm…' : 'Không có kết quả trong bộ lọc')}
