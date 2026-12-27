@@ -4,6 +4,8 @@ import Header from './components/Header'
 import Sidebar from './components/Sidebar'
 import Dashboard, { Dialog } from './components/Dashboard'
 import DetailPanel from './components/DetailPanel'
+import RadiusAnalysis from './components/RadiusAnalysis'
+import { surveyCircle } from './radius'
 import MapView from './map/MapView'
 import { getFeature } from './map/mapAdapter'
 import { useResource } from './services/useResource'
@@ -17,6 +19,7 @@ export default function App() {
   const [filters, filter] = useState({}),
     [visible, setVisible] = useState(defaults),
     [query, type] = useState('')
+  const [survey, setSurvey] = useState(null)
   const [selection, select] = useState(null),
     [focus, setFocus] = useState({ ...home, requestId: 0 })
   const [box, bbox] = useState(''),
@@ -26,6 +29,7 @@ export default function App() {
     lastStale = useRef(0)
   const move = useCallback((item) => setFocus({ ...item, requestId: ++counter.current }), [])
   const refresh = useCallback(() => {
+    setSurvey(null)
     filter({})
     select(null)
     type('')
@@ -136,7 +140,20 @@ export default function App() {
       move(val ? { layerId: 'wards', featureId: w?.feature_id || val } : home)
     }
   }
+  function startSurvey(layerId, feature, km = 1) {
+    const center = feature.geometry.coordinates.slice(0, 2)
+    const circle = surveyCircle(center, km)
+    setSurvey({ layerId, feature, km, center, circle })
+    select(null)
+    move({ circle })
+  }
+  function inspect(layerId, feature) {
+    const item = { layerId, featureId: feature.properties.id, surveyFeature: feature }
+    click(item)
+    move(item)
+  }
   function reset() {
+    setSurvey(null)
     filter({})
     type('')
     select(null)
@@ -177,8 +194,9 @@ export default function App() {
       <div className="workspace">
         <Dashboard stats={stats.value} filters={filters} manifest={m} show={showStats} />
         <div className="surface">
-          <div className="mapStage">
+          <div className={survey ? "mapStage hp-ra-active" : "mapStage"}>
             <MapView
+              survey={survey}
               visibleLayers={visible}
               dataByLayer={data}
               selectedFeature={selection}
@@ -187,6 +205,7 @@ export default function App() {
               onMapError={mapError}
               onMapReady={ready}
               onHome={() => {
+                setSurvey(null)
                 select(null)
                 move(home)
               }}
@@ -194,17 +213,33 @@ export default function App() {
               onBounds={bbox}
               isDemo={m?.is_demo}
             />
+            {survey && m && (
+              <RadiusAnalysis
+                key={survey.layerId + ':' + survey.feature.properties.id}
+                survey={survey}
+                manifest={m}
+                stale={stale}
+                start={startSurvey}
+                inspect={inspect}
+                hidden={!!selection}
+                end={() => setSurvey(null)}
+              />
+            )}
             {selection && (
               <DetailPanel
-              item={selection}
-              feature={chosen}
-              manifest={m}
-              stats={stats.loading || stats.error ? null : stats.value}
-              statsLoading={stats.loading}
-              filters={filters}
-              close={() => select(null)}
-              focus={() => move(selection)}
-            />
+                startSurvey={startSurvey}
+                item={selection}
+                feature={chosen}
+                manifest={m}
+                stats={stats.loading || stats.error ? null : stats.value}
+                statsLoading={stats.loading}
+                filters={filters}
+                close={() => {
+                  select(null)
+                  if (survey) move({ circle: survey.circle })
+                }}
+                focus={() => move(selection)}
+              />
             )}
             {(error || mapMessage || message || loading) && (
               <div className="notice" role="status">

@@ -90,6 +90,7 @@ const specs = [
 const id = (k, type) => 'hp-' + k + '-' + type
 export function getFeature(data, ref) {
   if (!ref) return null
+  if (ref.surveyFeature) return ref.surveyFeature
   const list = data[sourceOf(ref.layerId)]?.features
   return list?.find((f) => f.properties.id === ref.featureId) ?? null
 }
@@ -119,6 +120,11 @@ export function mountMap(gl, container, key, callbacks) {
     }
   }
   const timer = setTimeout(fail, 24000)
+  function positionPin() {
+    if (!props?.survey || dead) return
+    const { x, y } = map.project(props.survey.center)
+    callbacks.pin(x, y)
+  }
   function sync(next) {
     props = next
     if (!loaded || dead) return
@@ -140,14 +146,21 @@ export function mountMap(gl, container, key, callbacks) {
           visibility[name] = value
         }
       }
-      const target = sel && vis[sel.layerId] ? getFeature(data, sel) : null
+      const circle = props.survey?.circle
+      if (circle !== last.circle) {
+        map.getSource('hp-survey').setData(circle || empty)
+        last.circle = circle
+        map.resize()
+        positionPin()
+      }
+      const target = sel && (sel.surveyFeature || vis[sel.layerId]) ? getFeature(data, sel) : null
       if (selected !== target) {
         map.getSource('hp-selected').setData(target || empty)
         selected = target
       }
       if (focus && focus.requestId !== lastFocus) {
         const all = focus.layerId === 'province' && focus.featureId == null
-        const f = all ? data.province?.features[0] : getFeature(data, focus)
+        const f = focus.circle || (all ? data.province?.features[0] : getFeature(data, focus))
         if (!f) return
         lastFocus = focus.requestId
         if (f.geometry.type === 'Point')
@@ -171,7 +184,7 @@ export function mountMap(gl, container, key, callbacks) {
     if (dead || loaded) return
     clearTimeout(timer)
     try {
-      for (let k of [...order.filter((k) => k !== 'population'), 'selected'])
+      for (let k of [...order.filter((k) => k !== 'population'), 'selected', 'survey'])
         map.addSource('hp-' + k, { type: 'geojson', data: empty })
       for (const [k, type, paint] of specs)
         map.addLayer({
@@ -181,6 +194,13 @@ export function mountMap(gl, container, key, callbacks) {
           paint,
           layout: { visibility: 'none' },
         })
+      map.addLayer({
+        id: 'hp-survey-fill', source: 'hp-survey', type: 'fill',
+        paint: { 'fill-color': '#009b89', 'fill-opacity': 0.13 },
+      })
+      map.addLayer({
+        id: 'hp-survey-edge', source: 'hp-survey', type: 'line', paint: stroke('#00796b', 2.5),
+      })
       for (let [type, geom, paint] of [
         ['fill', 'Polygon', { 'fill-color': highlight, 'fill-opacity': 0.24 }],
         ['line', ['Polygon', 'LineString'], stroke('#d88200', 4)],
@@ -221,6 +241,8 @@ export function mountMap(gl, container, key, callbacks) {
         : '',
     )
   }
+  map.on('move', positionPin)
+  map.on('resize', positionPin)
   map.on('moveend', viewport)
   map.on('error', error)
   map.on('load', ready)
@@ -237,6 +259,8 @@ export function mountMap(gl, container, key, callbacks) {
       clearTimeout(timer)
       ro.disconnect()
       map.off('load', ready)
+      map.off('move', positionPin)
+      map.off('resize', positionPin)
       map.off('moveend', viewport)
       map.off('click', hit)
       map.off('error', error)

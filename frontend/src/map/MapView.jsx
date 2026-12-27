@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from 'react'
-import { Plus, Minus, Scan, Compass, Info } from 'lucide-react'
+import { MapPin, Plus, Minus, Scan, Compass, Info } from 'lucide-react'
 import { loadSdk, mountMap } from './mapAdapter'
 import GeoPreview from './GeoPreview'
 import {
@@ -69,6 +69,7 @@ function Legend({ visible, poi }) {
 }
 export default function MapView(props) {
   const key = import.meta.env.MODE === 'offline' ? '' : import.meta.env.VITE_WEMAP_KEY?.trim()
+  const pin = useRef(null)
   const host = useRef(null),
     controller = useRef(null),
     preview = useRef(null),
@@ -99,6 +100,9 @@ export default function MapView(props) {
             latest.current.onMapReady()
           },
           error,
+          pin: (x, y) => {
+            if (pin.current) pin.current.style.transform = `translate(${x}px, ${y}px)`
+          },
           bounds: (b) => latest.current.onBounds(b),
           click: (item) => latest.current.onFeatureClick(item),
           warn: (message) => latest.current.onMapError({ code: 'TILE', message }),
@@ -136,7 +140,12 @@ export default function MapView(props) {
   return (
     <section className="map" aria-label="Bản đồ">
       <div className="host" ref={host} style={{ visibility: local ? 'hidden' : 'visible' }} />
-      {local && <GeoPreview {...props} ref={preview} />}
+      {local && <GeoPreview {...props} pin={pin} ref={preview} />}
+      {props.survey && (
+        <div className="hp-ra-pin" ref={pin} aria-label="Tâm khảo sát" role="img">
+          <MapPin size={34} fill="#00796b" color="white" />
+        </div>
+      )}
       <div className="provider">
         <Compass size={16} />
         {status === 'loading' ? 'Đang tải WeMap…' : local ? 'Xem trước GeoJSON' : 'WeMap'}

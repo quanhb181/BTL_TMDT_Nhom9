@@ -125,7 +125,18 @@ function draw(ctx, cam, size, props) {
     if (!active) hits.push({ path, k, id: f.id, r })
   }
   for (const k of order) if (vis[k]) for (const f of data[sourceOf(k)]?.features || []) render(k, f)
-  if (sel && vis[sel.layerId]) {
+  if (props.survey) {
+    const { path } = shape(props.survey.circle.geometry)
+    ctx.fillStyle = 'rgba(0,155,137,0.13)'
+    ctx.fill(path)
+    ctx.strokeStyle = '#00796b'
+    ctx.lineWidth = 2.5 / s
+    ctx.stroke(path)
+    const [u, v] = project(props.survey.center)
+    if (props.pin.current)
+      props.pin.current.style.transform = `translate(${(u-left)*s}px, ${(v-top)*s}px)`
+  }
+  if (sel && (sel.surveyFeature || vis[sel.layerId])) {
     const f = getFeature(data, sel)
     if (f) render(sel.layerId, f, true)
   }
@@ -190,6 +201,7 @@ function draw(ctx, cam, size, props) {
 }
 const GeoPreview = forwardRef(function GeoPreview(props, ref) {
   const {
+    survey, pin,
     focusFeature: focus,
     dataByLayer: data,
     onBounds,
@@ -221,10 +233,10 @@ const GeoPreview = forwardRef(function GeoPreview(props, ref) {
   }, [])
   useEffect(() => {
     if (!size || !data.province?.features.length || !focus || last.current === focus.requestId) return
-    const all = focus.featureId == null
+    const all = !focus.circle && focus.featureId == null
     const g = all
       ? { coordinates: data.province.features.map((f) => f.geometry.coordinates) }
-      : getFeature(data, focus)?.geometry
+      : focus.circle?.geometry || getFeature(data, focus)?.geometry
     if (!g) return
     last.current = focus.requestId
     const pos = frame(g, size, all ? 0.83 : 0.65)
@@ -238,11 +250,12 @@ const GeoPreview = forwardRef(function GeoPreview(props, ref) {
         dataByLayer: data,
         visibleLayers,
         selectedFeature,
+        survey, pin,
         isDemo,
       })
     })
     return () => cancelAnimationFrame(task)
-  }, [cam, size, visibleLayers, data, selectedFeature, isDemo])
+  }, [cam, size, visibleLayers, data, selectedFeature, isDemo, survey, pin])
   useEffect(() => {
     if (!cam || !size) return
     const { x, y, s } = cam

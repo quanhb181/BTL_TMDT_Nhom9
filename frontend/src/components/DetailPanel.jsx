@@ -1,4 +1,5 @@
-import { X, LocateFixed } from 'lucide-react'
+import { validPoint } from '../radius'
+import { X, LocateFixed, Radar } from 'lucide-react'
 import { categoryNames, format, layers } from '../constants/layers'
 import { getPoiTypeName, getPoiDisplayName } from '../constants/poiTypes'
 import { getRoadTypeName, getRoadDisplayName } from '../constants/roadTypes'
@@ -29,6 +30,7 @@ export default function DetailPanel({
   filters = {},
   close,
   focus,
+  startSurvey,
 }) {
   const k = item.layerId
   const p = feature?.properties
@@ -166,6 +168,12 @@ export default function DetailPanel({
             <LocateFixed size={16} />
             Đưa vào giữa bản đồ
           </button>
+          {['poi', 'companies'].includes(k) && validPoint(feature.geometry) && (
+            <button className="focus hp-ra-start" onClick={() => startSurvey(k, feature)}>
+              <Radar size={16} />
+              Khảo sát khu vực xung quanh
+            </button>
+          )}
         </>
       ) : (
         <p>Đang tải đối tượng…</p>
