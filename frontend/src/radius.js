@@ -7,6 +7,7 @@ export function validPoint(g) {
   return Number.isFinite(x) && Number.isFinite(y) && Math.abs(x) <= 180 && Math.abs(y) <= 90
 }
 
+// Haversine tính khoảng cách đường chim bay. Tọa độ GeoJSON theo thứ tự kinh độ, vĩ độ.
 export function distanceKm([x, y], [lng, lat]) {
   const h = Math.sin((lat - y) * rad / 2) ** 2 +
     Math.cos(y * rad) * Math.cos(lat * rad) * Math.sin((lng - x) * rad / 2) ** 2

@@ -145,7 +145,7 @@ export function lengthMeters(g) {
   return Math.round(m * 100) / 100
 }
 
-// Chọn một điểm nằm trong phần lớn nhất để đặt nhãn, tránh tâm rơi vào lỗ.
+// Chọn trung điểm đoạn cắt ngang dài nhất trong các lát thử, loại trừ các lỗ.
 export function labelPoint(g) {
   const polygons = g.type === 'Polygon' ? [g.coordinates] : g.coordinates
   let longest = 0,

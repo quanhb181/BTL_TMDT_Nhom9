@@ -14,6 +14,7 @@ function reject(message, status = 400) {
   throw Object.assign(new Error(message), { status, code: status === 409 ? 'STALE' : 'INVALID_MARKET' })
 }
 
+// Min-Max keeps missing values separate from zero. A constant indicator gets 50.
 export function scale(values) {
   const data = values.filter(valid)
   const min = Math.min(...data), max = Math.max(...data)
@@ -83,6 +84,7 @@ export function rank(rows, weights) {
   const total = axes.reduce((sum, k) => sum + weights[k], 0)
   const ranked = rows.map((row, i) => {
     const scores = [mean(pop[i], density[i]), roads[i], mean(poi[i], companies[i]), sector[i]]
+    // A missing indicator blocks ranking only when its weight is positive.
     const missing = axes.filter((k,j) => weights[k] && !valid(scores[j]))
     const score = missing.length ? null :
       axes.reduce((sum,k,j) => sum + (weights[k] ? weights[k] * scores[j] : 0), 0) / total
@@ -94,7 +96,7 @@ export function rank(rows, weights) {
   return {
     wards: ranked.map(r => r.ward),
     coverage: ordered.length,
-    top: ordered.slice(0,10).map(r => r.ward.ward_code),
+    top: ordered.slice(0, 10).map(r => r.ward.ward_code),
   }
 }
 

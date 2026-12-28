@@ -15,7 +15,7 @@ import { baseLabels } from './baseLabels.js'
 import { cityScale } from './cartography.js'
 import { bounds } from '../../../shared/geo.js'
 
-// Nguồn SDK trên trang mẫu WeMap Việt Nam, không sao chép key trang mẫu.
+// Nạp SDK khi có khóa trình duyệt để bản đồ ngoại tuyến không phụ thuộc WeMap.
 const JS = 'https://wemap.asia/assets/js/wemap-gl.js'
 const CSS = 'https://wemap.asia/assets/css/wemap.min.css'
 let sdk
