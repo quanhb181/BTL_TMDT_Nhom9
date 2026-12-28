@@ -96,7 +96,7 @@ Lần đầu tải bản OSM toàn Việt Nam (vài trăm MB), sau đó lọc ri
 
 **Kiểm thử và tạo lại báo cáo từ dữ liệu hiện có**
 
-Chạy tại thư mục của Thảo sau khi cài thư viện. Có thể bỏ qua lệnh thu thập PBF ở trên khi chỉ cần kiểm tra dữ liệu sẵn có.
+Chạy trong thư mục `data/Giao thông và POI` sau khi cài thư viện. Có thể bỏ qua lệnh thu thập PBF ở trên khi chỉ cần kiểm tra dữ liệu sẵn có.
 
 ```powershell
 .\.venv\Scripts\python.exe -B -m unittest -v
@@ -167,13 +167,11 @@ Một đối tượng là một đoạn hình học theo way OSM, không phải 
 
 Nhóm POI: `giao_duc` (trường học, thư viện...), `y_te` (bệnh viện, phòng khám, hiệu thuốc...), `an_uong` (nhà hàng, quán cà phê...), `mua_sam` (cửa hàng, chợ...), `du_lich` (khách sạn, điểm tham quan, công viên...), `giao_thong` (điểm dừng xe, bến xe/phà, ga, bãi đỗ, trạm xăng...), `dich_vu` (ngân hàng, bưu điện, cơ quan công cộng...). Một số đối tượng đa mục đích chỉ nằm ở nhóm ưu tiên; danh sách tag chi tiết có trong script.
 
-## Bàn giao cho Cường và Ánh
+## Tích hợp vào WebGIS
 
-- Load hai tệp GeoJSON dưới dạng lớp độc lập; layer đường sử dụng hình học LineString/MultiLineString, lớp POI dùng Point.
-- Dựa vào properties.nhom_duong để tô màu/độ rộng đường; properties.nhom để phân màu POI và lọc trên frontend.
-- Popup đường có tên, loại, chiều dài; popup POI có tên, nhóm, loại, địa chỉ và mã xã. Nếu tên null, hiển thị nhãn loại thay thế.
-- Dữ liệu đường chi tiết có kích thước lớn; cân nhắc bật lớp theo zoom hoặc đơn giản hóa ở lớp hiển thị (không làm mất dữ liệu gốc).
-- Chỉ cần thêm thư mục `data/Giao thông và POI` vào repo hiện có. Không chép đè thư mục của Quang Anh. Không commit bản PBF hoặc cache.
+Lớp giao thông dùng LineString hoặc MultiLineString, lớp POI dùng Point. Backend chuẩn hóa `nhom_duong` thành `road_group` và `nhom` thành `category`. Giao diện dùng các trường này để phân màu và hiển thị tên loại khi thiếu tên riêng.
+
+Bản đồ dùng dữ liệu tổng quan khi thu nhỏ và truy vấn các đoạn đường trong khung nhìn khi phóng to. Phân tích thị trường dùng mạng đường chi tiết đã xử lý theo [quy trình GIS](../../MARKET_ANALYSIS.md). Không đưa tệp PBF hoặc bộ nhớ đệm vào Git.
 
 ## Giấy phép
 

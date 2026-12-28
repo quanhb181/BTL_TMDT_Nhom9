@@ -20,7 +20,7 @@ for _d in (RAW, INTERIM, PROCESSED, CACHE):
 # File ranh giới do Quang Anh cung cấp (GeoJSON, WGS84)
 BOUNDARY_CITY = REPO_DATA / "Địa giới hành chính và dân số" / "01_thanh_pho.geojson"
 BOUNDARY_WARDS = REPO_DATA / "Địa giới hành chính và dân số" / "02_cap_xa.geojson"
-# Ranh giới tạm lấy từ OSM (00_fetch_boundary.py) - dùng khi chưa có file của Quang Anh
+# Dùng ranh giới OSM từ 00_fetch_boundary.py khi thiếu địa giới chính thức.
 BOUNDARY_CITY_OSM = CACHE / "haiphong_boundary_osm.geojson"
 # Tên thuộc tính chứa tên xã/phường trong file ranh giới (sửa nếu khác)
 WARD_NAME_FIELDS = ("ten_don_vi", "ten", "name", "ten_xa", "TEN_XA", "Name")
@@ -32,7 +32,7 @@ BBOX = (19.90, 106.12, 21.24, 107.96)
 
 # ---------------------------------------------------------------- API
 WEMAP_KEY = os.getenv("WEMAP_API_KEY", "")
-# Endpoint geocoding của WeMap - kiểm tra lại với Cường / tài liệu WeMap.
+# Dịch vụ tìm tọa độ theo địa chỉ của WeMap.
 WEMAP_GEOCODE_URL = os.getenv(
     "WEMAP_GEOCODE_URL", "https://apis.wemap.asia/geocode-1/search"
 )

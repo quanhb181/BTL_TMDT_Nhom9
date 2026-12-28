@@ -1,3 +1,5 @@
+import { displayName } from './displayName.js'
+
 const POI_TYPE_NAMES = {
   aerodrome: 'Sân bay',
   agrarian: 'Cửa hàng vật tư nông nghiệp',
@@ -182,35 +184,11 @@ const POI_TYPE_NAMES = {
   zoo: 'Vườn thú',
 }
 
-// Chuyển mã loại POI thành tên tiếng Việt.
 export function getPoiTypeName(type) {
-  const key =
-    typeof type === 'string'
-      ? type.trim().toLowerCase()
-      : ''
-
-  return Object.hasOwn(POI_TYPE_NAMES, key)
-    ? POI_TYPE_NAMES[key]
-    : 'Chưa xác định loại'
+  const key = typeof type === 'string' ? type.trim().toLowerCase() : ''
+  return Object.hasOwn(POI_TYPE_NAMES, key) ? POI_TYPE_NAMES[key] : 'Chưa xác định loại'
 }
 
-// Xác định tên hiển thị của POI.
 export function getPoiDisplayName(properties) {
-  const name =
-    typeof properties?.name === 'string'
-      ? properties.name.trim()
-      : ''
-
-  const type =
-    typeof properties?.poi_type === 'string'
-      ? properties.poi_type.trim()
-      : ''
-
-  // Giữ nguyên tên riêng của địa điểm.
-  if (name && name.toLowerCase() !== type.toLowerCase()) {
-    return name
-  }
-
-  // Nếu không có tên riêng, sử dụng tên loại tiếng Việt.
-  return getPoiTypeName(type)
+  return displayName(properties?.name, properties?.poi_type, getPoiTypeName)
 }

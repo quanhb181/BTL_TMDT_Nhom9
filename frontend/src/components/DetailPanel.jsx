@@ -145,13 +145,14 @@ export default function DetailPanel({
           </h3>
 
           <dl>
-            {attrs.filter(([, value]) => value || ['wards', 'population', 'province'].includes(k))
-              .map(([label, v]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{v ?? 'Chưa có số liệu'}</dd>
-              </div>
-            ))}
+            {attrs
+              .filter(([, value]) => value || ['wards', 'population', 'province'].includes(k))
+              .map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value ?? 'Chưa có số liệu'}</dd>
+                </div>
+              ))}
           </dl>
 
           {k === 'companies' && p.tax_code && (

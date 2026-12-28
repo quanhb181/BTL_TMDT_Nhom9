@@ -488,13 +488,6 @@ button[aria-checked='true'] .switch:before {
 .geo:active {
   cursor: grabbing;
 }
-.geo [data-item] {
-  cursor: pointer;
-}
-.geo [data-item]:hover {
-  stroke: #e19325;
-  stroke-width: 2.5;
-}
 .provider,
 .legend,
 .mapTools > button,
@@ -1128,9 +1121,6 @@ th svg {
   .dialogInner {
     padding: 18px;
   }
-  .geo text {
-    font-weight: 700;
-  }
   .bars > div {
     grid-template-columns: 84px 1fr 45px;
   }
@@ -1330,85 +1320,12 @@ dialog.statsDialog {
   color: #64748b;
 }
 
-.compareCharts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 20px;
-}
-
-.compareMetric {
-  padding: 18px;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-}
-
-.compareMetric h4 {
-  margin: 0 0 18px;
-  color: #1e293b;
-}
-
-.compareBarRow {
-  margin-bottom: 16px;
-}
-
-.compareBarLabel {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 7px;
-  font-size: 12px;
-}
-
-.compareTrack {
-  height: 10px;
-  background: #e2e8f0;
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.compareTrack > div {
-  height: 100%;
-  border-radius: inherit;
-  transition: width 0.3s ease;
-}
-
-.compareTable {
-  margin-top: 20px;
-  overflow-x: auto;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-}
-
-.compareTable table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.compareTable th,
-.compareTable td {
-  padding: 12px;
-  border-bottom: 1px solid #e2e8f0;
-  text-align: right;
-}
-
 .compareTable th:first-child,
 .compareTable td:first-child {
   text-align: left;
 }
 
-.compareNote {
-  font-size: 12px;
-  color: #64748b;
-}
-
 @media (max-width: 768px) {
-  .compareCharts {
-    grid-template-columns: 1fr;
-  }
-
   .wardCompare {
     padding: 14px;
   }

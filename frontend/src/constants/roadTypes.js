@@ -1,3 +1,5 @@
+import { displayName } from './displayName.js'
+
 const ROAD_TYPE_NAMES = {
   cycleway: 'Đường dành cho xe đạp',
   ferry: 'Tuyến phà',
@@ -23,35 +25,11 @@ const ROAD_TYPE_NAMES = {
   unclassified: 'Đường kết nối địa phương',
 }
 
-// Chuyển mã loại đường thành tên tiếng Việt.
 export function getRoadTypeName(type) {
-  const key =
-    typeof type === 'string'
-      ? type.trim().toLowerCase()
-      : ''
-
-  return Object.hasOwn(ROAD_TYPE_NAMES, key)
-    ? ROAD_TYPE_NAMES[key]
-    : 'Chưa xác định loại đường'
+  const key = typeof type === 'string' ? type.trim().toLowerCase() : ''
+  return Object.hasOwn(ROAD_TYPE_NAMES, key) ? ROAD_TYPE_NAMES[key] : 'Chưa xác định loại đường'
 }
 
-// Xác định tên hiển thị của tuyến đường.
 export function getRoadDisplayName(properties) {
-  const name =
-    typeof properties?.name === 'string'
-      ? properties.name.trim()
-      : ''
-
-  const type =
-    typeof properties?.road_class === 'string'
-      ? properties.road_class.trim()
-      : ''
-
-  // Giữ nguyên tên riêng nếu tuyến đường có tên.
-  if (name && name.toLowerCase() !== type.toLowerCase()) {
-    return name
-  }
-
-  // Nếu không có tên riêng, sử dụng loại đường tiếng Việt.
-  return getRoadTypeName(type)
+  return displayName(properties?.name, properties?.road_class, getRoadTypeName)
 }

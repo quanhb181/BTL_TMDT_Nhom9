@@ -30,7 +30,7 @@ PBF_CACHE = HERE / ".cache" / "vietnam-latest.osm.pbf"
 ATTRIBUTION = "© OpenStreetMap contributors"
 LICENSE = "ODbL 1.0"
 
-# Giữ tag gốc để Cường có thể tạo bộ lọc, đồng thời cung cấp nhóm tiếng Việt.
+# Giữ tag OSM để lọc theo loại gốc bên cạnh nhóm hiển thị tiếng Việt.
 ROAD_CLASSES = {
     "cao_toc": {"motorway", "motorway_link"},
     "truc_chinh": {"trunk", "trunk_link", "primary", "primary_link"},
