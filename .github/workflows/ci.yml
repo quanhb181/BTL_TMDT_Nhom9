@@ -14,9 +14,16 @@ jobs:
           cache-dependency-path: |
             backend/package-lock.json
             frontend/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r backend/scripts/requirements-gis.txt
+      - run: python backend/scripts/test_market_roads.py
       - run: npm ci
         working-directory: backend
       - run: npm run prepare:data && npm run validate && npm test
+        env:
+          GIS_PYTHON: python
         working-directory: backend
-      - run: npm ci && npm run lint && npm run build
+      - run: npm ci && npm run lint && npm run build && node --test scripts/*.test.mjs
         working-directory: frontend

@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState, useRef, useEffect } from 'react'
 import { Info } from 'lucide-react'
+import MarketAnalysis from './components/MarketAnalysis'
 import Header from './components/Header'
 import Sidebar from './components/Sidebar'
 import Dashboard, { Dialog } from './components/Dashboard'
@@ -19,6 +20,7 @@ export default function App() {
   const [filters, filter] = useState({}),
     [visible, setVisible] = useState(defaults),
     [query, type] = useState('')
+  const [market, setMarket] = useState(false)
   const [survey, setSurvey] = useState(null)
   const [selection, select] = useState(null),
     [focus, setFocus] = useState({ ...home, requestId: 0 })
@@ -42,7 +44,7 @@ export default function App() {
     if (Date.now() - lastStale.current < 1200) return
     lastStale.current = Date.now()
     refresh()
-    notify('Đang đồng bộ phiên bản dữ liệu…')
+    notify('Đang cập nhật dữ liệu…')
   }, [refresh])
   const manifest = useResource('/manifest', {}, null, reload, stale)
   const m = manifest.value,
@@ -105,7 +107,7 @@ export default function App() {
   }, [v])
   useEffect(() => {
     if (selection && data[sourceOf(selection.layerId)] && !chosen) {
-      notify('Đối tượng không còn trong bộ dữ liệu.')
+      notify('Thông tin đã thay đổi. Vui lòng chọn lại.')
       select(null)
     }
   }, [selection, data, chosen])
@@ -137,7 +139,7 @@ export default function App() {
       }))
     if (k === 'ward_code') {
       const w = m.wards.find((w) => w.ward_code === val)
-      move(val ? { layerId: 'wards', featureId: w?.feature_id || val } : home)
+      move(val ? { layerId: 'wards', featureId: w?.feature_id || val, fromFilter: true } : home)
     }
   }
   function startSurvey(layerId, feature, km = 1) {
@@ -167,7 +169,8 @@ export default function App() {
   const help = () => dialog('help'),
     showStats = () => dialog('stats')
   return (
-    <main>
+    <>
+    <main inert={market}>
       <Header
         query={query}
         onQuery={type}
@@ -176,6 +179,7 @@ export default function App() {
         manifest={m}
         stats={showStats}
         help={help}
+        market={() => setMarket(true)}
         controls={() => openPanel(true)}
       />
       {panel && (
@@ -192,16 +196,20 @@ export default function App() {
         close={() => openPanel(false)}
       />
       <div className="workspace">
-        <Dashboard stats={stats.value} filters={filters} manifest={m} show={showStats} />
+        <Dashboard error={stats.error || manifest.error} stats={stats.value} filters={filters} manifest={m} show={showStats} />
         <div className="surface">
           <div className={survey ? "mapStage hp-ra-active" : "mapStage"}>
             <MapView
               survey={survey}
               visibleLayers={visible}
               dataByLayer={data}
-              selectedFeature={selection}
+              selectedFeature={selection || (ward_code && visible.wards && focus.fromFilter
+                ? focus : null)}
               focusFeature={focus}
-              onFeatureClick={click}
+              onFeatureClick={item => {
+                click(item)
+                if (['wards', 'population'].includes(item.layerId)) move(item)
+              }}
               onMapError={mapError}
               onMapReady={ready}
               onHome={() => {
@@ -262,7 +270,7 @@ export default function App() {
             )}
           </div>
           {m && !m.is_demo && (
-            <footer className="credit" aria-label="Nguồn các lớp dữ liệu">
+            <footer className="credit" aria-label="Nguồn dữ liệu">
               <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
                 © OpenStreetMap contributors
               </a>
@@ -279,6 +287,7 @@ export default function App() {
           mode={modal}
           stats={stats.value}
           manifest={m}
+          error={stats.error || manifest.error}
           city={data.province?.features[0]?.properties}
           close={() => dialog('')}
           chooseWard={(code) => {
@@ -288,5 +297,10 @@ export default function App() {
         />
       )}
     </main>
+    {market && <MarketAnalysis close={() => {
+      setMarket(false)
+      requestAnimationFrame(() => document.querySelector('.hp-ma-launch')?.focus())
+    }}/>}
+    </>
   )
 }

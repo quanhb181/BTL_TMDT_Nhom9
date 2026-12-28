@@ -53,14 +53,13 @@ export default function DetailPanel({
   if (p) {
     if (['wards', 'population'].includes(k))
       attrs = [
-        ['Mã đơn vị', p.ward_code],
         ['Dân số', unit(p.population, 'người')],
         ['Diện tích', unit(p.area_km2, 'km²')],
         ['Mật độ', unit(p.population_density, 'người/km²')],
         [
           filters.category
-            ? 'POI theo bộ lọc'
-            : 'Số lượng POI',
+            ? 'Địa điểm theo bộ lọc'
+            : 'Địa điểm đã ghi nhận',
           statsLoading
             ? 'Đang tải…'
             : unit(wardStats?.poi_count, 'điểm'),
@@ -77,44 +76,43 @@ export default function DetailPanel({
 
     if (k === 'province')
       attrs = [
-        ['Cấp xã', m.wards.length],
+        ['Khu vực cấp xã', m.wards.length],
         ['Diện tích', unit(p.area_km2, 'km²')],
-        ['Dân số TB 2025', unit(p.population_average_2025, 'người')],
+        ['Dân số trung bình 2025', unit(p.population_average_2025, 'người')],
       ]
 
     if (k === 'roads')
       attrs = [
-        ['Nhóm', roadNames[p.road_group] || p.road_group],
-        ['Loại', getRoadTypeName(p.road_class)],
+        ['Nhóm', roadNames[p.road_group]],
+        ['Loại', p.name && p.road_class !== 'unknown' ? getRoadTypeName(p.road_class) : null],
         ['Mã tuyến', p.route_ref],
         ['Chiều dài đoạn', unit(p.length_m, 'm')],
       ]
 
     if (k === 'poi')
-    attrs = [
-      ['Nhóm', categoryNames[p.category]],
-      ['Loại', getPoiTypeName(p.poi_type)],
-      ['Đơn vị', ward?.name],
-      ['Mã xã', p.ward_code],
-      ['Địa chỉ', p.address],
-    ]
+      attrs = [
+        ['Nhóm', categoryNames[p.category]],
+        ['Loại', p.name && p.poi_type ? getPoiTypeName(p.poi_type) : null],
+        ['Khu vực', ward?.name],
+        ['Địa chỉ', p.address],
+      ]
 
     if (k === 'companies')
       attrs = [
         ['Ngành', p.industry],
         ['Mã số thuế', p.tax_code],
-        ['Đơn vị', ward?.name],
+        ['Khu vực', ward?.name],
         ['Địa chỉ', p.address],
-        ['Tọa độ', quality[p.coord_quality]],
+        ['Độ chính xác vị trí', quality[p.coord_quality]],
       ]
 
     if (feature.geometry.type === 'Point')
       attrs.push([
-        'Kinh, vĩ độ',
+        'Kinh độ, vĩ độ',
         feature.geometry.coordinates
           .slice(0, 2)
           .map((n) => n.toFixed(5))
-          .join(', '),
+          .join(' · '),
       ])
   }
 
@@ -147,19 +145,18 @@ export default function DetailPanel({
           </h3>
 
           <dl>
-            {attrs.map(([label, v]) => (
+            {attrs.filter(([, value]) => value || ['wards', 'population', 'province'].includes(k))
+              .map(([label, v]) => (
               <div key={label}>
                 <dt>{label}</dt>
-                <dd>{v ?? 'Chưa có dữ liệu'}</dd>
+                <dd>{v ?? 'Chưa có số liệu'}</dd>
               </div>
             ))}
           </dl>
 
-          <small>
-            {p.source ||
-              m?.layers[k].source ||
-              'Chưa ghi nguồn'} · {p.id}
-          </small>
+          {k === 'companies' && p.tax_code && (
+            <small>Mã số thuế có thể thuộc công ty chủ quản.</small>
+          )}
 
           <button
             className="focus"
@@ -176,7 +173,7 @@ export default function DetailPanel({
           )}
         </>
       ) : (
-        <p>Đang tải đối tượng…</p>
+        <p>Đang tải thông tin…</p>
       )}
     </div>
   )

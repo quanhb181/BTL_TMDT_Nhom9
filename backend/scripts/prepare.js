@@ -5,6 +5,8 @@ import { layerIds } from '../../shared/geo.js'
 import { normalize } from '../src/services/normalize.js'
 import { makeManifest, validateSnapshot, digest } from '../src/services/snapshot.js'
 
+import { prepareMarket } from '../src/services/marketRoads.js'
+
 const json = (file) => JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''))
 const opt = process.argv.slice(2)
 const onlyInspect = opt.includes('--inspect')
@@ -122,6 +124,7 @@ function run() {
   for (let [k, str] of Object.entries(files)) writeFileSync(join(stage, k + '.geojson'), str)
   writeFileSync(join(stage, 'manifest.json'), JSON.stringify(manifest, null, 2))
   writeFileSync(join(stage, 'validation.json'), JSON.stringify(report, null, 2))
+  if (meta.roads.input && meta.roads.input === config.sources.roads_full) prepareMarket(stage)
   const backup = dir + '-backup-' + Date.now()
   if (existsSync(dir)) renameSync(dir, backup)
   try {

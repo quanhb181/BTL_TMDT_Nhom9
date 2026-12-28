@@ -18,7 +18,7 @@ function useNearby(key, survey, manifest, stale) {
   const result = useMemo(() => nearby(value, center, km, key === 'poi' ? 'category' : 'industry'),
     [value, center, km, key])
   const message = !available ? 'Chưa có dữ liệu' : loading ? 'Đang tải dữ liệu…'
-    : error ? 'Lỗi tải dữ liệu' : !result?.rows.length ? 'Không có đối tượng trong vùng' : ''
+    : error ? 'Không thể tải dữ liệu.' : !result?.rows.length ? 'Chưa ghi nhận kết quả trong bán kính này' : ''
   return { ...result, message, retry: error ? () => reload(retry + 1) : null }
 }
 
@@ -67,14 +67,17 @@ export default function RadiusAnalysis({ survey, manifest, stale, start, end, in
         </div>
         <div className="hp-ra-body">
           <div className="hp-ra-totals" aria-live="polite">
-            <span>POI<b>{format(poi.rows?.length)}</b></span>
+            <span>Địa điểm<b>{format(poi.rows?.length)}</b></span>
             <span>Doanh nghiệp<b>{format(companies.rows?.length)}</b></span>
             <span>Diện tích<b>{format(Math.PI * km ** 2)} km²</b></span>
           </div>
-          <p>Thống kê trên toàn bộ dữ liệu đã thu thập trong phạm vi bán kính khảo sát.</p>
-          <p>Bán kính tính theo đường chim bay, không theo đường bộ. Kết quả chỉ phản ánh dữ liệu của nhóm. Hai lớp có thể trùng địa điểm.</p>
+          <p>Khoảng cách tính theo đường chim bay, không theo đường bộ.</p>
+          <details>
+            <summary>Phạm vi thống kê</summary>
+            <p>Tính tất cả cơ sở đã ghi nhận trong bán kính, kể cả khi đang lọc bản đồ. Một cơ sở có thể có trong cả hai danh sách.</p>
+          </details>
           <details open>
-            <summary>POI theo nhóm</summary>
+            <summary>Địa điểm theo nhóm</summary>
             <Distribution data={poi} names={groups} />
           </details>
           <details>
@@ -84,7 +87,7 @@ export default function RadiusAnalysis({ survey, manifest, stale, start, end, in
           <h4>Địa điểm từ gần đến xa</h4>
           <div className="hp-ra-options">
             {Object.keys(data).map(k => <button key={k} aria-pressed={tab === k}
-              onClick={() => setTab(k)}>{k === 'poi' ? 'POI' : 'Doanh nghiệp'}</button>)}
+              onClick={() => setTab(k)}>{k === 'poi' ? 'Địa điểm' : 'Doanh nghiệp'}</button>)}
           </div>
           {current.message && <p role="status">{current.message} {current.retry &&
             <button onClick={current.retry}>Thử lại</button>}</p>}

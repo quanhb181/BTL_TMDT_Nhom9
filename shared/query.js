@@ -1,3 +1,4 @@
+import { market } from './market.js'
 import { bounds, fc, layerIds } from './geo.js'
 export const categories = [
   'education',
@@ -186,6 +187,7 @@ export function answer(s, path, q = {}) {
   if (path === '/health') return { status: 'ok' }
   let data
   if (path === '/manifest') data = s.manifest
+  else if (path === '/market/options' || path === '/market/analysis') data = market(s, path, q)
   else if (path === '/layers/roads') data = roadView(s, q)
   else {
     validateQuery(s.manifest, q, path === '/search')
