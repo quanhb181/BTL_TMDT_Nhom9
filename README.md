@@ -2,6 +2,8 @@
 
 Ứng dụng WebGIS của nhóm 9 giúp xem ranh giới hành chính, mật độ dân số, giao thông, địa điểm và doanh nghiệp trên bản đồ Hải Phòng. Website đọc GeoJSON có sẵn trong repo. **Chạy backend và frontend trong hai terminal riêng** và giữ cả hai mở khi sử dụng.
 
+**Phân tích thị trường** nằm cạnh Thống kê trên thanh công cụ. Xem [hướng dẫn cài GIS, tính đường bộ theo xã, API, thuật toán và kiểm thử](MARKET_ANALYSIS.md). Với snapshot hiện có, sau khi cài môi trường GIS hãy chạy `npm.cmd --prefix backend run prepare:roads` và khởi động lại API để dùng đủ bốn tiêu chí.
+
 ## 1. Tải dự án
 
 
@@ -98,10 +100,14 @@ py -m venv .venv
 **Kiểm tra mã trước khi mở Pull Request** từ thư mục gốc.
 
 ```powershell
+npm.cmd --prefix backend run validate
 npm.cmd --prefix backend test
+node --test frontend/scripts/market-map.test.mjs frontend/scripts/radius.test.mjs
 npm.cmd --prefix frontend run lint
 npm.cmd --prefix frontend run build
 ```
+
+Để kiểm tra đủ dữ liệu sau khi clone, làm theo [các bước cài GIS](MARKET_ANALYSIS.md#chạy-trên-windows) trước lần chạy backend đầu tiên. Nếu đã chạy backend trước khi cài GIS, dừng backend, chạy `npm.cmd --prefix backend run prepare:roads` từ thư mục gốc rồi khởi động lại. Xem [kiểm thử GIS và baseline](MARKET_ANALYSIS.md#kiểm-thử) để kiểm tra cả dữ liệu tích hợp.
 
 Để chạy giao diện đã build, giữ API mở và dùng `npm.cmd --prefix frontend run preview` ở [cổng 4173](http://localhost:4173/). Lệnh `npm.cmd --prefix frontend run offline` tạo HTML ngoại tuyến chứa dữ liệu hiện tại sau khi backend đã chuẩn bị dữ liệu. Không commit tệp xuất này.
 
@@ -133,4 +139,4 @@ npm.cmd --prefix frontend run build
 
 Giao thông và POI © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), trích xuất qua [Geofabrik](https://download.geofabrik.de/asia/vietnam/) theo [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Địa giới dùng [bản đồ Bộ NN&MT](https://sapnhap.bando.com.vn/) và phần dữ liệu bổ sung từ [HDX, FAO và OCHA](https://data.humdata.org/dataset/cod-ab-vnm) theo [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/).
 
-Thống kê dân số cộng số liệu từng đơn vị trong tệp 03 theo [phụ lục Quyết định 3663/QĐ-UBND](https://cdn.haiphong.gov.vn/gov-hpg/6776/tintuc/2026/10/ub_-qd-giao-chi-tieu-bao-phu-bhyt-den-nam-2030..signed639281720979767792.pdf#page=7). Chỉ tiêu trung bình toàn thành phố trong tệp 01 được giữ riêng. POI phản ánh điểm thu thập được. Chiều dài giao thông theo xã để trống khi chưa có dữ liệu phân đoạn theo địa giới.
+Thống kê dân số cộng số liệu từng đơn vị trong tệp 03 theo [phụ lục Quyết định 3663/QĐ-UBND](https://cdn.haiphong.gov.vn/gov-hpg/6776/tintuc/2026/10/ub_-qd-giao-chi-tieu-bao-phu-bhyt-den-nam-2030..signed639281720979767792.pdf#page=7). Chỉ tiêu trung bình toàn thành phố trong tệp 01 được giữ riêng. POI phản ánh điểm thu thập được. Thống kê giao thông chung giữ nguyên phạm vi cũ. Phân tích thị trường dùng riêng bảng chiều dài đường bộ đã cắt theo địa giới.

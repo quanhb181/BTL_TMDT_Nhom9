@@ -1,3 +1,4 @@
+import { loadMarket } from './marketRoads.js'
 import { readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { createHash } from 'node:crypto'
@@ -155,6 +156,7 @@ export function loadSnapshot(dir) {
     data[k] = JSON.parse(bytes.toString('utf8'))
   }
   const snapshot = validateSnapshot({ data, manifest })
+  snapshot.marketRoads = loadMarket(dir, manifest, data.wards)
   snapshot.roadBoxes = data.roads.features.map((f) => bounds(f.geometry))
   snapshot.overview = data.roads.features.filter((f) => f.properties.overview !== false)
   snapshot.roadMeters = data.roads.features.reduce((n, f) => n + f.properties.length_m, 0)

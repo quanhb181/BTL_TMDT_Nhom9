@@ -5,8 +5,8 @@ import { loadSnapshot } from '../../backend/src/services/snapshot.js'
 import { dir } from '../../backend/src/config.js'
 
 // Chỉ nhúng snapshot đã kiểm tra. Không đưa cấu hình key hay .env vào bản ngoại tuyến.
-const { manifest, data, roadMeters } = loadSnapshot(dir)
-const compressed = gzipSync(JSON.stringify({ manifest, data, roadMeters }), { level: 7 }).toString(
+const { manifest, data, roadMeters, marketRoads } = loadSnapshot(dir)
+const compressed = gzipSync(JSON.stringify({ manifest, data, roadMeters, marketRoads }), { level: 7 }).toString(
   'base64',
 )
 const result = await build({
@@ -30,7 +30,7 @@ const css = files
   .join('')
 const js = files.find((x) => x.isEntry).code.replace(/<\/script/gi, '<\\/script')
 const html = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hải Phòng · Xem trước GeoJSON</title><style>body{margin:0}${css}</style></head>
+<title>Hải Phòng · Bản đồ ngoại tuyến</title><style>body{margin:0}${css}</style></head>
 <body><div id="root">Đang mở dữ liệu Hải Phòng…</div>
 <script>
 window.hpSnapshot=(async()=>{

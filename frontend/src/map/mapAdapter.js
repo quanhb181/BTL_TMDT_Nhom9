@@ -10,6 +10,9 @@ import {
   thresholds,
   noDensity,
 } from '../constants/layers.js'
+import { overview, labels, companyIcon, pick, focusPadding } from './cartography.js'
+import { baseLabels } from './baseLabels.js'
+import { cityScale } from './cartography.js'
 import { bounds } from '../../../shared/geo.js'
 
 // Nguồn SDK trên trang mẫu WeMap Việt Nam, không sao chép key trang mẫu.
@@ -73,9 +76,9 @@ const match = (key, colors, fallback) => [
 const specs = [
   ['population', 'fill', { 'fill-color': density, 'fill-opacity': 0.68 }],
   ['province', 'fill', { 'fill-color': layers.province.color, 'fill-opacity': 0.035 }],
-  ['province', 'line', stroke(layers.province.color, 3)],
   ['wards', 'fill', { 'fill-color': layers.wards.color, 'fill-opacity': 0.055 }],
-  ['wards', 'line', stroke(layers.wards.color, 1.1)],
+  ['wards', 'line', stroke(layers.wards.color, 0.95)],
+  ['province', 'line', stroke(layers.province.color, 2.8)],
   [
     'roads',
     'line',
@@ -85,11 +88,12 @@ const specs = [
     },
   ],
   ['poi', 'circle', dot(match('category', poiColors, layers.poi.color), 5)],
-  ['companies', 'circle', dot(layers.companies.color, 6)],
+  ['companies', 'symbol', {}],
 ]
 const id = (k, type) => 'hp-' + k + '-' + type
 export function getFeature(data, ref) {
   if (!ref) return null
+  if (ref.surveyFeature) return ref.surveyFeature
   const list = data[sourceOf(ref.layerId)]?.features
   return list?.find((f) => f.properties.id === ref.featureId) ?? null
 }
@@ -107,6 +111,7 @@ export function mountMap(gl, container, key, callbacks) {
   let loaded = false,
     props = null,
     lastFocus = null,
+    manual = false,
     selected,
     dead = false,
     failed = false
@@ -115,10 +120,34 @@ export function mountMap(gl, container, key, callbacks) {
   const fail = () => {
     if (!dead && !failed) {
       failed = true
-      callbacks.error('Không mở được bản đồ WeMap. Kiểm tra key trình duyệt, tên miền và mạng.')
+      callbacks.error('Không mở được bản đồ WeMap. Hãy kiểm tra kết nối và tải lại trang.')
     }
   }
   const timer = setTimeout(fail, 24000)
+  const overlay = container.parentElement?.querySelector('.hp-map-labels')
+  function drawLabels() {
+    if (!overlay || !loaded || dead || !props) return
+    const w = container.clientWidth, h = container.clientHeight
+    if (!w || !h) return
+    const ratio = Math.min(2, window.devicePixelRatio || 1)
+    if (overlay.width !== Math.round(w*ratio) || overlay.height !== Math.round(h*ratio)) {
+      overlay.width = Math.round(w*ratio)
+      overlay.height = Math.round(h*ratio)
+    }
+    const ctx = overlay.getContext('2d')
+    ctx.setTransform(ratio,0,0,ratio,0,0)
+    ctx.clearRect(0,0,w,h)
+    labels(ctx, props, point => {
+      const {x,y} = map.project(point)
+      return [x,y]
+    }, w, h, cityScale(map.getZoom()))
+  }
+  function positionPin() {
+    drawLabels()
+    if (!props?.survey || dead) return
+    const { x, y } = map.project(props.survey.center)
+    callbacks.pin(x, y)
+  }
   function sync(next) {
     props = next
     if (!loaded || dead) return
@@ -140,24 +169,33 @@ export function mountMap(gl, container, key, callbacks) {
           visibility[name] = value
         }
       }
-      const target = sel && vis[sel.layerId] ? getFeature(data, sel) : null
+      drawLabels()
+      const circle = props.survey?.circle
+      if (circle !== last.circle) {
+        map.getSource('hp-survey').setData(circle || empty)
+        last.circle = circle
+        map.resize()
+        positionPin()
+      }
+      const target = sel && (sel.surveyFeature || vis[sel.layerId]) ? getFeature(data, sel) : null
       if (selected !== target) {
         map.getSource('hp-selected').setData(target || empty)
         selected = target
       }
-      if (focus && focus.requestId !== lastFocus) {
+      if (focus && focus.requestId !== lastFocus && container.clientWidth && container.clientHeight) {
         const all = focus.layerId === 'province' && focus.featureId == null
-        const f = all ? data.province?.features[0] : getFeature(data, focus)
+        const f = focus.circle || (all ? data.province?.features[0] : getFeature(data, focus))
         if (!f) return
+        manual = false
         lastFocus = focus.requestId
         if (f.geometry.type === 'Point')
           map.flyTo({ center: f.geometry.coordinates.slice(0, 2), zoom: 15, duration: 650 })
         else {
           const g = all
-            ? { coordinates: data.province.features.map((x) => x.geometry.coordinates) }
+            ? overview(data, props.isDemo)
             : f.geometry
           map.fitBounds(bounds(g), {
-            padding: Math.min(68, container.clientWidth / 6, container.clientHeight / 6),
+            padding: focusPadding(container, all),
             maxZoom: 16,
             duration: 550,
           })
@@ -171,20 +209,36 @@ export function mountMap(gl, container, key, callbacks) {
     if (dead || loaded) return
     clearTimeout(timer)
     try {
-      for (let k of [...order.filter((k) => k !== 'population'), 'selected'])
+      for (let k of [...order.filter((k) => k !== 'population'), 'selected', 'survey'])
         map.addSource('hp-' + k, { type: 'geojson', data: empty })
+      if (map.addImage && !map.hasImage?.('hp-business'))
+        map.addImage('hp-business', companyIcon(), { pixelRatio: 2 })
       for (const [k, type, paint] of specs)
         map.addLayer({
           id: id(k, type),
           source: 'hp-' + sourceOf(k),
           type,
-          paint,
-          layout: { visibility: 'none' },
+          paint: props?.market && k === 'wards' && type === 'fill' ? {
+            'fill-color': ['case', ['has', 'marketColor'], ['get', 'marketColor'], '#afdbd6'],
+            'fill-opacity': ['case', ['has', 'marketColor'], 0.8, 0.12],
+          } : props?.market && k === 'wards' && type === 'line'
+            ? stroke('#668d92', 1) : paint,
+          layout: type === 'symbol' ? {
+            visibility: 'none', 'icon-image': 'hp-business',
+            'icon-allow-overlap': true, 'icon-ignore-placement': true,
+          } : { visibility: 'none' },
         })
+      map.addLayer({
+        id: 'hp-survey-fill', source: 'hp-survey', type: 'fill',
+        paint: { 'fill-color': '#009b89', 'fill-opacity': 0.13 },
+      })
+      map.addLayer({
+        id: 'hp-survey-edge', source: 'hp-survey', type: 'line', paint: stroke('#00796b', 2.5),
+      })
       for (let [type, geom, paint] of [
-        ['fill', 'Polygon', { 'fill-color': highlight, 'fill-opacity': 0.24 }],
-        ['line', ['Polygon', 'LineString'], stroke('#d88200', 4)],
-        ['circle', 'Point', dot('#ff9f00', 9)],
+        ['fill', 'Polygon', { 'fill-color': highlight, 'fill-opacity': props?.market ? 0 : 0.24 }],
+        ['line', ['Polygon', 'LineString'], stroke(props?.market ? '#183652' : '#d88200', 4)],
+        ['circle', 'Point', { ...dot('transparent', 8), 'circle-stroke-color': '#ff9f00', 'circle-stroke-width': 3 }],
       ]) {
         map.addLayer({
           id: 'hp-focus-' + type,
@@ -205,13 +259,23 @@ export function mountMap(gl, container, key, callbacks) {
     if (!loaded || !props) return
     const names = specs.filter(([k]) => props.visibleLayers[k]).map(([k, t]) => id(k, t))
     if (!names.length) return
-    const f = map.queryRenderedFeatures(e.point, { layers: names })[0]
-    if (f) callbacks.click({ layerId: f.layer.id.split('-')[1], featureId: String(f.properties.id) })
+    const matches = map.queryRenderedFeatures(e.point, { layers: names })
+      .filter(f => !props.market || !f.layer.id.startsWith('hp-province-'))
+      .map(f => ({
+        layerId: f.layer.id.split('-')[1], featureId: String(f.properties.id),
+      }))
+    const item = pick(matches, props.selectedFeature, ref => {
+      const feature = getFeature(props.dataByLayer, ref)
+      if (!feature) return Infinity
+      const {x,y} = map.project(feature.geometry.coordinates)
+      return Math.hypot(x-e.point.x, y-e.point.y)
+    })
+    if (item) callbacks.click(item)
   }
   const error = (e) => {
     const status = e?.error?.status
     if (!loaded || status === 401 || status === 403) fail()
-    else callbacks.warn('Một phần bản đồ không tải được. Kiểm tra kết nối WeMap.')
+    else callbacks.warn('Một phần bản đồ không tải được. Hãy kiểm tra kết nối mạng.')
   }
   function viewport() {
     const b = map.getBounds()
@@ -221,22 +285,41 @@ export function mountMap(gl, container, key, callbacks) {
         : '',
     )
   }
+  function cameraChanged(event) {
+    if (event.originalEvent) manual = true
+  }
+  const clearBaseLabels = baseLabels(map, () => loaded && !dead ? props : null)
+  map.on('movestart', cameraChanged)
+  map.on('move', positionPin)
+  map.on('resize', positionPin)
   map.on('moveend', viewport)
   map.on('error', error)
   map.on('load', ready)
   map.on('click', hit)
   const ro = new ResizeObserver(() => {
-    if (!dead) map.resize()
+    if (dead) return
+    map.resize()
+    if (loaded && props && !manual) {
+      lastFocus = null
+      sync(props)
+    }
   })
   ro.observe(container)
   return {
     sync,
-    zoom: (delta) => map.zoomTo(map.getZoom() + delta, { duration: 260 }),
+    zoom(delta) {
+      manual = true
+      map.zoomTo(map.getZoom() + delta, { duration: 260 })
+    },
     destroy() {
       dead = true
       clearTimeout(timer)
       ro.disconnect()
+      clearBaseLabels()
       map.off('load', ready)
+      map.off('movestart', cameraChanged)
+      map.off('move', positionPin)
+      map.off('resize', positionPin)
       map.off('moveend', viewport)
       map.off('click', hit)
       map.off('error', error)

@@ -15,6 +15,7 @@
     "demo": "node src/server.js --demo",
     "inspect:data": "node scripts/prepare.js --inspect",
     "prepare:data": "node --max-old-space-size=4096 scripts/prepare.js",
+    "prepare:roads": "node scripts/prepare-roads.js",
     "validate": "node scripts/validate.js",
     "test": "node --test ../tests/*.test.js",
     "update:data": "node --max-old-space-size=4096 scripts/prepare.js --replace"

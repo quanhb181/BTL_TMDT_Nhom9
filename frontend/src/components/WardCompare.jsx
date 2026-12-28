@@ -1,18 +1,18 @@
 import { useState } from 'react'
 import { format } from '../constants/layers'
 
-const COLORS = ['#0d9488', '#6366f1', '#ea580c', '#db2777']
+export const comparisonColors = ['#0d9488', '#6366f1', '#ea580c', '#db2777']
 
 const METRICS = [
   {
     key: 'population',
-    label: 'Dân số cấp xã',
+    label: 'Dân số',
     unit: 'người',
   },
   {
     key: 'poi_count',
-    label: 'Điểm POI',
-    unit: 'điểm',
+    label: 'Địa điểm',
+    unit: 'địa điểm',
   },
   {
     key: 'company_count',
@@ -29,8 +29,10 @@ function hasValue(value) {
   )
 }
 
-export default function WardCompare({ rows = [] }) {
-  const [selected, setSelected] = useState([])
+export default function WardCompare({ rows = [], selection, onSelection }) {
+  const [local, setLocal] = useState([])
+  const selected = selection ?? local
+  const setSelected = onSelection ?? setLocal
 
   const wards = [...rows].sort((a, b) =>
     (a.name || a.ward_code).localeCompare(
@@ -55,7 +57,7 @@ export default function WardCompare({ rows = [] }) {
       return
     }
 
-    const color = COLORS.find(
+    const color = comparisonColors.find(
       (c) => !active.some((item) => item.color === c),
     )
 
@@ -80,10 +82,6 @@ export default function WardCompare({ rows = [] }) {
           {active.length}/4 khu vực
         </span>
       </div>
-
-      <p>
-        Chọn từ 2 đến 4 khu vực để đối chiếu các chỉ số thị trường.
-      </p>
 
       <label htmlFor="ward-compare-select">
         Thêm khu vực
@@ -145,7 +143,7 @@ export default function WardCompare({ rows = [] }) {
             className="clearCompare"
             onClick={() => setSelected([])}
           >
-            Xóa tất cả
+            Bỏ chọn tất cả
           </button>
         )}
       </div>
@@ -153,14 +151,13 @@ export default function WardCompare({ rows = [] }) {
       {active.length < 2 ? (
         <div className="compareEmpty">
           {wards.length < 2
-            ? 'Hãy mở rộng bộ lọc để có ít nhất 2 khu vực.'
-            : 'Chọn ít nhất 2 khu vực để bắt đầu so sánh.'}
+            ? 'Mở rộng bộ lọc để so sánh các khu vực.'
+            : 'Chọn từ 2 đến 4 khu vực để so sánh.'}
         </div>
       ) : (
         <>
           <p className="compareNote">
-            Màu xanh biểu thị giá trị cao nhất của từng tiêu chí.
-            Dấu “—” biểu thị chưa có số liệu.
+            Màu xanh đánh dấu giá trị cao nhất mỗi hàng. Dấu “—” là chưa có số liệu.
           </p>
 
           <div className="compareTable">

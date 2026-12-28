@@ -1,5 +1,6 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { bounds } from '../../../shared/geo.js'
+import { labels, overview, pick, focusPadding } from './cartography.js'
 import { getFeature } from './mapAdapter'
 import { layers, order, sourceOf, fillFor, highlight, poiColors, roadColors } from '../constants/layers'
 
@@ -7,17 +8,6 @@ import { layers, order, sourceOf, fillFor, highlight, poiColors, roadColors } fr
 const project = ([lng, lat]) => [(lng - 106.5) * 935, (20.8 - lat) * 1000]
 const original = ([x, y]) => [x / 935 + 106.5, 20.8 - y / 1000]
 const cache = new WeakMap()
-const important = [
-  'Chí Linh',
-  'Hải Dương',
-  'Hồng Bàng',
-  'Đồ Sơn',
-  'Cát Hải',
-  'Bạch Long Vĩ',
-  'Vĩnh Bảo',
-  'Thanh Miện',
-  'Kinh Môn',
-]
 function shape(g) {
   if (cache.has(g)) return cache.get(g)
   const path = new Path2D(),
@@ -47,7 +37,7 @@ function frame(g, size, pad = 0.81) {
   }
 }
 function draw(ctx, cam, size, props) {
-  const { visibleLayers: vis, dataByLayer: data, selectedFeature: sel, isDemo } = props
+  const { visibleLayers: vis, dataByLayer: data, selectedFeature: sel } = props
   const { w, h, ratio } = size,
     { x, y, s } = cam
   const left = x - w / (2 * s),
@@ -84,14 +74,18 @@ function draw(ctx, cam, size, props) {
         ? fillFor(p.population_density)
         : (k === 'poi' ? poiColors[p.category] : road ? roadColors[p.road_group] : null) ||
           layers[k].color
+    const marketWard = props.market && k === 'wards'
     let path = r.path
     if (r.point) {
       path = new Path2D()
-      const radius = active ? 8 : k === 'companies' ? 6 : s < 1 ? 2.6 : s < 3 ? 3.7 : 5.5
-      path.arc(r.a, r.t, radius / s, 0, Math.PI * 2)
+      const radius = active ? 8 : 5
+      if (k === 'companies') {
+        const d = (active ? 8 : 5.25) / s
+        path.roundRect(r.a-d, r.t-d, 2*d, 2*d, 2/s)
+      } else path.arc(r.a, r.t, radius / s, 0, Math.PI * 2)
     }
-    if (!road) {
-      ctx.fillStyle = color
+    if (!road && !(active && (marketWard || r.point))) {
+      ctx.fillStyle = marketWard && p.marketColor ? p.marketColor : color
       ctx.globalAlpha = r.point
         ? 1
         : active
@@ -103,6 +97,7 @@ function draw(ctx, cam, size, props) {
               : k === 'province'
                 ? 0.14
                 : 0.09
+      if (marketWard && p.marketColor) ctx.globalAlpha = 0.84
       ctx.fill(path, 'evenodd')
       ctx.globalAlpha = 1
     }
@@ -110,72 +105,51 @@ function draw(ctx, cam, size, props) {
       (active
         ? 3.5
         : r.point
-          ? s < 1
-            ? 0.7
-            : 1.4
+          ? 1.5
           : road
             ? s < 1
               ? 0.72
               : 1.8
             : k === 'province'
-              ? 2.3
+              ? 2.8
               : 1) / s
     ctx.strokeStyle = r.point || k === 'population' ? 'white' : color
+    if (active) ctx.strokeStyle = r.point ? '#ff9f00' : '#183652'
     ctx.stroke(path)
-    if (!active) hits.push({ path, k, id: f.id, r })
+    if (!active && !(props.market && k === 'province')) hits.push({ path, k, id: p.id, r })
   }
   for (const k of order) if (vis[k]) for (const f of data[sourceOf(k)]?.features || []) render(k, f)
-  if (sel && vis[sel.layerId]) {
+  if (vis.province) {
+    ctx.strokeStyle = layers.province.color
+    ctx.lineWidth = 2.8 / s
+    for (const f of data.province?.features || []) ctx.stroke(shape(f.geometry).path)
+  }
+  if (props.survey) {
+    const { path } = shape(props.survey.circle.geometry)
+    ctx.fillStyle = 'rgba(0,155,137,0.13)'
+    ctx.fill(path)
+    ctx.strokeStyle = '#00796b'
+    ctx.lineWidth = 2.5 / s
+    ctx.stroke(path)
+    const [u, v] = project(props.survey.center)
+    if (props.pin.current)
+      props.pin.current.style.transform = `translate(${(u-left)*s}px, ${(v-top)*s}px)`
+  }
+  if (sel && (sel.surveyFeature || vis[sel.layerId])) {
     const f = getFeature(data, sel)
     if (f) render(sel.layerId, f, true)
   }
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
-  if (!isDemo && s < 1.5) {
-    const [u, v] = project([107.21, 20.41])
-    ctx.font = 'italic 13px Arial'
-    ctx.fillStyle = '#598fa7'
-    ctx.fillText('V Ị N H   B Ắ C   B Ộ', (u - left) * s, (v - top) * s)
-  }
-  const used = []
-  if (vis.wards || vis.population) {
-    ctx.font = '600 ' + (w < 500 ? 11 : 13) + 'px Arial'
-    ctx.lineWidth = 3.5
-    ctx.strokeStyle = '#ffffffed'
-    ctx.fillStyle = '#234c50'
-    for (const f of data.wards?.features || []) {
-      const p = f.properties,
-        label = p.label_point || p.demo_label
-      const name = (p.name || '').replace(/^(Phường|Xã|Đặc khu) /, '')
-      if (
-        !label ||
-        (!isDemo && s < 1.55 && data.wards.features.length > 1 && !important.includes(name))
-      )
-        continue
-      const [u, v] = project(label),
-        dy = (v - top) * s
-      const half = ctx.measureText(name).width / 2 + 4
-      const px = (u - left) * s
-      const dx = px > 0 && px < w ? Math.min(w - half, Math.max(half, px)) : px
-      if (
-        dx < half ||
-        dx > w - half ||
-        dy < 6 ||
-        dy > h - 6 ||
-        used.some((t) => Math.abs(t.y - dy) < 17 && Math.abs(t.x - dx) < t.half + half)
-      )
-        continue
-      used.push({ x: dx, y: dy, half })
-      ctx.strokeText(name, dx, dy)
-      ctx.fillText(name, dx, dy)
-    }
-  }
+  labels(ctx, props, point => {
+    const [u,v] = project(point)
+    return [(u-left)*s, (v-top)*s]
+  }, w, h, s)
   return (screenX, screenY) => {
     const mx = screenX / s + left,
       my = screenY / s + top
     ctx.setTransform(1, 0, 0, 1, 0, 0)
     ctx.lineWidth = 8 / s
+    const matches = []
     for (let i = hits.length - 1; i >= 0; i--) {
       const { r, k, id, path } = hits[i],
         margin = 8 / s
@@ -184,12 +158,14 @@ function draw(ctx, cam, size, props) {
         (k !== 'roads' && ctx.isPointInPath(path, mx, my, 'evenodd')) ||
         ctx.isPointInStroke(path, mx, my)
       )
-        return { layerId: k, featureId: id }
+        matches.push({ layerId: k, featureId: id, distance: Math.hypot(r.a-mx,r.t-my)*s })
     }
+    return pick(matches, sel, item => item.distance)
   }
 }
 const GeoPreview = forwardRef(function GeoPreview(props, ref) {
   const {
+    market, survey, pin,
     focusFeature: focus,
     dataByLayer: data,
     onBounds,
@@ -213,24 +189,27 @@ const GeoPreview = forwardRef(function GeoPreview(props, ref) {
       if (!w || !h) return
       canvas.width = w * ratio
       canvas.height = h * ratio
-      last.current = null
+      if (!last.current?.manual) last.current = null
       resize({ w, h, ratio })
     })
     ro.observe(canvas)
     return () => ro.disconnect()
   }, [])
   useEffect(() => {
-    if (!size || !data.province?.features.length || !focus || last.current === focus.requestId) return
-    const all = focus.featureId == null
+    if (!size || !data.province?.features.length || !focus || last.current?.id === focus.requestId) return
+    const all = !focus.circle && focus.featureId == null
     const g = all
-      ? { coordinates: data.province.features.map((f) => f.geometry.coordinates) }
-      : getFeature(data, focus)?.geometry
+      ? overview(data, isDemo)
+      : focus.circle?.geometry || getFeature(data, focus)?.geometry
     if (!g) return
-    last.current = focus.requestId
-    const pos = frame(g, size, all ? 0.83 : 0.65)
+    last.current = { id: focus.requestId }
+    const {left,right,top,bottom} = focusPadding(surface.current, all)
+    const pos = frame(g, {w:size.w-left-right, h:size.h-top-bottom}, all ? 1 : 0.88)
     if (g.type === 'Point') pos.s = 38
+    pos.x += (right-left)/(2*pos.s)
+    pos.y += (bottom-top)/(2*pos.s)
     set(pos)
-  }, [focus, data, size])
+  }, [focus, data, size, isDemo])
   useEffect(() => {
     if (!size || !cam) return
     const task = requestAnimationFrame(() => {
@@ -238,11 +217,12 @@ const GeoPreview = forwardRef(function GeoPreview(props, ref) {
         dataByLayer: data,
         visibleLayers,
         selectedFeature,
+        market, survey, pin,
         isDemo,
       })
     })
     return () => cancelAnimationFrame(task)
-  }, [cam, size, visibleLayers, data, selectedFeature, isDemo])
+  }, [cam, size, visibleLayers, data, selectedFeature, isDemo, market, survey, pin])
   useEffect(() => {
     if (!cam || !size) return
     const { x, y, s } = cam
@@ -257,12 +237,14 @@ const GeoPreview = forwardRef(function GeoPreview(props, ref) {
     return () => clearTimeout(timer)
   }, [cam, size, onBounds])
   const zoom = useCallback(
-    (delta, mx = 0, my = 0) =>
+    (delta, mx = 0, my = 0) => {
+      if (last.current) last.current.manual = true
       set((v) => {
         if (!v) return v
         const s = Math.min(200, Math.max(0.075, v.s * 1.45 ** delta))
         return { x: v.x + mx * (1 / v.s - 1 / s), y: v.y + my * (1 / v.s - 1 / s), s }
-      }),
+      })
+    },
     [],
   )
   useImperativeHandle(ref, () => ({ zoom }), [zoom])
@@ -277,6 +259,7 @@ const GeoPreview = forwardRef(function GeoPreview(props, ref) {
     const dx = e.clientX - d.x,
       dy = e.clientY - d.y
     if (Math.abs(dx) + Math.abs(dy) > 4) d.move = true
+    if (d.move && last.current) last.current.manual = true
     if (d.move) set({ x: d.cam.x - dx / d.cam.s, y: d.cam.y - dy / d.cam.s, s: d.cam.s })
   }
   function up(e) {
@@ -289,7 +272,7 @@ const GeoPreview = forwardRef(function GeoPreview(props, ref) {
   return (
     <canvas
       ref={surface}
-      aria-label="Xem trước GeoJSON, dùng tìm kiếm để chọn đối tượng bằng bàn phím"
+      aria-label="Bản đồ đơn giản, dùng ô tìm kiếm để chọn bằng bàn phím"
       className="geo"
       onPointerDown={down}
       onPointerMove={move}

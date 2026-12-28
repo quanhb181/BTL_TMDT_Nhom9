@@ -1,10 +1,10 @@
 import { MapPinned, LandPlot, UsersRound, Route, MapPin, Building2 } from 'lucide-react'
 export const layers = {
   province: { title: 'Địa giới thành phố', color: '#12605c', Icon: MapPinned },
-  wards: { title: 'Xã, phường, đặc khu', color: '#248d85', Icon: LandPlot },
+  wards: { title: 'Xã, phường, đặc khu', color: '#668d92', Icon: LandPlot },
   population: { title: 'Mật độ dân số', color: '#7654c5', Icon: UsersRound },
   roads: { title: 'Giao thông', color: '#dc8126', Icon: Route },
-  poi: { title: 'Địa điểm (POI)', color: '#db4c65', Icon: MapPin },
+  poi: { title: 'Địa điểm', color: '#db4c65', Icon: MapPin },
   companies: { title: 'Doanh nghiệp', color: '#3869d7', Icon: Building2 },
 }
 export const order = ['population', 'province', 'wards', 'roads', 'poi', 'companies']

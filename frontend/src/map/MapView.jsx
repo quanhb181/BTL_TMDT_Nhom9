@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from 'react'
-import { Plus, Minus, Scan, Compass, Info } from 'lucide-react'
+import { MapPin, Plus, Minus, Scan, Compass, Info } from 'lucide-react'
 import { loadSdk, mountMap } from './mapAdapter'
 import GeoPreview from './GeoPreview'
 import {
@@ -56,7 +56,7 @@ function Legend({ visible, poi }) {
                   province: 'Địa giới',
                   wards: 'Cấp xã',
                   roads: 'Đường',
-                  poi: 'POI',
+                  poi: 'Địa điểm',
                   companies: 'Doanh nghiệp',
                 }[k]
               }
@@ -69,6 +69,7 @@ function Legend({ visible, poi }) {
 }
 export default function MapView(props) {
   const key = import.meta.env.MODE === 'offline' ? '' : import.meta.env.VITE_WEMAP_KEY?.trim()
+  const pin = useRef(null)
   const host = useRef(null),
     controller = useRef(null),
     preview = useRef(null),
@@ -99,13 +100,16 @@ export default function MapView(props) {
             latest.current.onMapReady()
           },
           error,
+          pin: (x, y) => {
+            if (pin.current) pin.current.style.transform = `translate(${x}px, ${y}px)`
+          },
           bounds: (b) => latest.current.onBounds(b),
           click: (item) => latest.current.onFeatureClick(item),
           warn: (message) => latest.current.onMapError({ code: 'TILE', message }),
         })
         controller.current.sync(latest.current)
       })
-      .catch(() => error('Không thể khởi tạo WeMap. Kiểm tra SDK và WebGL.'))
+      .catch(() => error('Không thể mở WeMap. Hãy thử tải lại trang.'))
     return () => {
       cancelled = true
       controller.current?.destroy()
@@ -136,14 +140,20 @@ export default function MapView(props) {
   return (
     <section className="map" aria-label="Bản đồ">
       <div className="host" ref={host} style={{ visibility: local ? 'hidden' : 'visible' }} />
-      {local && <GeoPreview {...props} ref={preview} />}
+      {!local && <canvas className="hp-map-labels" aria-hidden="true" />}
+      {local && <GeoPreview {...props} pin={pin} ref={preview} />}
+      {props.survey && (
+        <div className="hp-ra-pin" ref={pin} aria-label="Tâm khảo sát" role="img">
+          <MapPin size={34} fill="#00796b" color="white" />
+        </div>
+      )}
       <div className="provider">
         <Compass size={16} />
-        {status === 'loading' ? 'Đang tải WeMap…' : local ? 'Xem trước GeoJSON' : 'WeMap'}
+        {status === 'loading' ? 'Đang tải WeMap…' : local ? 'Bản đồ đơn giản' : 'WeMap'}
         {status === 'failed' ? (
           <button onClick={() => setRetry((v) => v + 1)}>Thử lại</button>
         ) : local ? (
-          <button aria-label="Cách kết nối WeMap" onClick={props.onHelp}>
+          <button aria-label="Thông tin bản đồ" onClick={props.onHelp}>
             <Info size={15} />
           </button>
         ) : null}
@@ -161,7 +171,7 @@ export default function MapView(props) {
           </button>
         </div>
       </div>
-      <Legend visible={props.visibleLayers} poi={props.dataByLayer.poi} />
+      {!props.market && <Legend visible={props.visibleLayers} poi={props.dataByLayer.poi} />}
     </section>
   )
 }

@@ -40,6 +40,8 @@ export async function request(path, filters = {}, signal, version) {
     } catch {
       throw Error('API chưa trả về JSON hợp lệ.')
     }
+    if (resp.status === 409 && result?.error?.code === 'STALE')
+      throw Object.assign(Error('Dữ liệu vừa được cập nhật.'), { code: 'STALE' })
     if (!resp.ok) throw Error(result.error?.message || 'Lỗi máy chủ.')
   }
   if (version && result.dataset_version !== version)

@@ -3,35 +3,23 @@ import { useEffect, useRef, useState } from 'react'
 import { layers, categoryNames, format } from '../constants/layers'
 import WardCompare from './WardCompare'
 
-export default function Dashboard({ stats: s, filters, manifest: m, show }) {
+export default function Dashboard({ stats: s, filters, manifest: m, show, error }) {
   const list = [
     [
       'population',
-      'Dân số cấp xã',
+      'Dân số',
       s?.population_total,
-      s ? s.population_wards_count + '/' + s.by_ward.length + ' đơn vị có số liệu' : '',
+      s && s.population_wards_count < s.by_ward.length
+        ? `Có số liệu ở ${s.population_wards_count}/${s.by_ward.length} khu vực`
+        : 'Người',
     ],
-    [
-      'poi',
-      'Điểm POI',
-      s?.poi_count,
-      filters.category ? categoryNames[filters.category] : 'Điểm đã thu thập',
-    ],
-    [
-      'companies',
-      'Doanh nghiệp',
-      s?.company_count,
-      s?.company_count == null ? 'Chưa có dữ liệu' : 'Cơ sở đã thu thập',
-    ],
+    ['poi', 'Địa điểm', s?.poi_count, filters.category ? categoryNames[filters.category] : 'Đã ghi nhận'],
+    ['companies', 'Doanh nghiệp', s?.company_count, 'Cơ sở đã ghi nhận'],
     [
       'roads',
       'Giao thông',
       s?.road_length_km,
-      s?.road_length_km == null
-        ? 'Chưa tách theo xã'
-        : m?.layers.roads.overview_count
-          ? 'Tất cả đoạn đã thu thập'
-          : 'Trong tệp đã nạp',
+      m?.layers.roads.overview_count ? 'Chiều dài mạng lưới' : 'Chiều dài đã ghi nhận',
     ],
   ]
   return (
@@ -49,7 +37,7 @@ export default function Dashboard({ stats: s, filters, manifest: m, show }) {
                 {format(n)}
                 {k === 'roads' && n != null && <em> km</em>}
               </strong>
-              <small>{s ? note : 'Đang tải…'}</small>
+              <small>{error ? 'Không tải được' : !s ? 'Đang tải…' : n == null ? 'Chưa có số liệu' : note}</small>
             </div>
           </button>
         )
@@ -64,7 +52,7 @@ function Bars({ list, field, labels }) {
   const total = rows.reduce((sum, r) => sum + r.count, 0)
 
   if (!rows.length) {
-    return <p>Chưa có bản ghi theo bộ lọc này.</p>
+    return <p>Chưa ghi nhận kết quả phù hợp.</p>
   }
 
   return (
@@ -103,15 +91,15 @@ function Bars({ list, field, labels }) {
 function StatsSummary({ stats: s }) {
   const items = [
     {
-      label: 'Dân số cấp xã',
+      label: 'Dân số',
       value: s?.population_total,
       unit: 'người',
       color: layers.population.color,
     },
     {
-      label: 'Điểm POI',
+      label: 'Địa điểm',
       value: s?.poi_count,
-      unit: 'điểm',
+      unit: 'địa điểm',
       color: layers.poi.color,
     },
     {
@@ -141,14 +129,14 @@ function StatsSummary({ stats: s }) {
           <strong>{format(item.value)}</strong>
 
           <small>
-            {item.value == null ? 'Chưa có dữ liệu' : item.unit}
+            {item.value == null ? 'Chưa có số liệu' : item.unit}
           </small>
         </div>
       ))}
     </div>
   )
 }
-export function Dialog({ mode, stats: s, manifest: m, city, close, chooseWard }) {
+export function Dialog({ mode, stats: s, manifest: m, city, close, chooseWard, error }) {
   const el = useRef(null),
     [by, sort] = useState('poi_count')
   useEffect(() => {
@@ -168,25 +156,26 @@ export function Dialog({ mode, stats: s, manifest: m, city, close, chooseWard })
     >
       <div className="dialogInner">
         <h2>
-          {mode === 'stats' ? 'Thống kê theo bộ lọc' : 'Nguồn dữ liệu & kết nối'}
+          {mode === 'stats' ? 'Thống kê theo bộ lọc' : 'Nguồn và phạm vi dữ liệu'}
           <button onClick={close} aria-label="Đóng">
             <X size={20} />
           </button>
         </h2>
         {m?.is_demo && (
           <p className="sample">
-            Đang dùng dữ liệu mô phỏng. Tên, ranh giới và số liệu chỉ để thử chức năng.
+            Dữ liệu mẫu chỉ dùng để trải nghiệm tính năng.
           </p>
         )}
-        {mode === 'stats' ? (
+        {mode === 'stats' ? !s ? (
+          <p role="status">{error || 'Đang tải thống kê…'}</p>
+        ) : (
           <>
-            <p>
-              Số liệu thay đổi theo bộ lọc. Bật, tắt lớp chỉ thay đổi những gì hiển thị trên bản đồ.
-            </p>
             <StatsSummary stats={s} />
-
-            <h3>Địa điểm đã thu thập</h3>
-            <Bars list={s?.poi_by_category} field="category" labels={categoryNames} />
+            <p>Địa điểm và cơ sở kinh doanh được tính theo dữ liệu đã ghi nhận.</p>
+            {m?.layers.poi.available && <>
+              <h3>Địa điểm theo nhóm</h3>
+              <Bars list={s.poi_by_category} field="category" labels={categoryNames} />
+            </>}
             {m?.layers.companies.available && (
               <>
                 <h3>Doanh nghiệp theo ngành</h3>
@@ -195,19 +184,19 @@ export function Dialog({ mode, stats: s, manifest: m, city, close, chooseWard })
             )}
             <WardCompare rows={s?.by_ward ?? []} />
 
-            <h3>So sánh các đơn vị</h3>
-            <p>Bấm vào tiêu đề cột để xếp giảm dần hoặc chọn tên để xem trên bản đồ.</p>
+            <h3>Thống kê theo khu vực</h3>
+            <p>Chọn tên khu vực để xem trên bản đồ.</p>
             <div className="table">
               <table>
                 <thead>
                   <tr>
-                    <th>Đơn vị</th>
+                    <th>Khu vực</th>
                     {[
-                      ['population', 'Dân số cấp xã'],
-                      ['poi_count', 'POI'],
-                      ['company_count', 'DN'],
+                      ['population', 'Dân số'],
+                      ['poi_count', 'Địa điểm'],
+                      ['company_count', 'Doanh nghiệp'],
                     ].map(([k, t]) => (
-                      <th key={k}>
+                      <th key={k} aria-sort={by === k ? "descending" : "none"}>
                         <button onClick={() => sort(k)} className={by === k ? 'sorted' : ''}>
                           {t}
                           <ArrowUpDown size={12} />
@@ -230,66 +219,32 @@ export function Dialog({ mode, stats: s, manifest: m, city, close, chooseWard })
                 </tbody>
               </table>
             </div>
-            <p>
-              0 POI nghĩa là chưa ghi nhận điểm phù hợp trong bộ dữ liệu. Dấu “—” cho biết chưa có số
-              liệu.
-            </p>
+            <p>0 nghĩa là chưa ghi nhận cơ sở phù hợp. Dấu “—” là chưa có số liệu.</p>
           </>
         ) : (
           <>
-            <h3>Bản đồ WeMap</h3>
-            <p>
-              {import.meta.env.MODE === 'offline'
-                ? 'Bạn đang xem bản HTML ngoại tuyến chứa dữ liệu của nhóm. Để mở nền WeMap, hãy dùng bộ mã nguồn. '
-                : ''}
-              Để dùng bản đồ nền, điền key được phép chạy trên trình duyệt vào VITE_WEMAP_KEY trong
-              frontend/.env.local và khởi động lại Vite. Khi chưa có key, bạn có thể kéo, phóng to và
-              chọn đối tượng trên sơ đồ GeoJSON.
-            </p>
-            {m && (
-              <>
-                <h3>Phiên bản {m.dataset_version}</h3>
-                {Object.entries(layers).map(([k, l]) => (
-                  <div className="meta" key={k}>
-                    <b>{l.title}</b>
-                    <span>{m.layers[k].available ? format(m.layers[k].count) : 'Chưa có dữ liệu'}</span>
-                  </div>
-                ))}
-                {!m.is_demo && (
-                  <>
-                    <p>
-                      Dân số trên bảng là tổng các đơn vị có số liệu từ tệp 03 năm 2025.{' '}
-                      {city?.population_average_2025 != null
-                        ? 'Tệp 01 ghi dân số trung bình toàn thành phố là ' +
-                          format(city.population_average_2025) +
-                          ' người. Hai chỉ tiêu có nguồn khác nhau.'
-                        : ''}
-                    </p>
-                    <p>
-                      {m.layers.roads.overview_count
-                        ? 'Khi xem rộng, bản đồ chỉ vẽ ' +
-                          format(m.layers.roads.overview_count) +
-                          ' đoạn tổng quan. Phóng to để xem đường chi tiết. '
-                        : ''}
-                      Tổng chiều dài tính trên các đoạn đã nạp, gồm đường bộ, đường sắt và phà. Chưa
-                      tính theo xã nếu chưa chia đoạn.
-                    </p>
-                    <p>
-                      Địa giới theo dữ liệu nhóm tổng hợp từ Bộ NN&amp;MT và HDX (FAO/OCHA, CC BY 3.0
-                      IGO). Dân số cấp xã theo phụ lục Quyết định 3663/QĐ-UBND. Giao thông và POI theo{' '}
-                      <a
-                        href="https://www.openstreetmap.org/copyright"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        © OpenStreetMap contributors <ExternalLink size={12} />
-                      </a>{' '}
-                      qua Geofabrik, ODbL 1.0. Độ phủ có thể khác nhau giữa các xã.
-                    </p>
-                  </>
-                )}
-              </>
-            )}
+            <p>Bản đồ nền do WeMap cung cấp khi có kết nối. Bản đồ đơn giản vẫn cho phép tra cứu khu vực.</p>
+            {!m && <p role="status">{error || 'Đang tải thông tin nguồn…'}</p>}
+            {m && !m.is_demo && <>
+              <h3>Địa giới và dân số</h3>
+              <p>Địa giới theo Bộ NN&amp;MT và HDX (FAO/OCHA, CC BY 3.0 IGO).
+                Dân số năm 2025 được cộng từ các khu vực có số liệu theo phụ lục Quyết định 3663/QĐ-UBND.</p>
+              {city?.population_average_2025 != null && (
+                <p>Niên giám thống kê 2025 ghi nhận dân số trung bình toàn thành phố là {format(city.population_average_2025)} người.
+                  Chỉ tiêu này có thể khác tổng dân số cấp xã.</p>
+              )}
+              <h3>Địa điểm và doanh nghiệp</h3>
+              <p>Dữ liệu chỉ bao gồm các địa điểm, doanh nghiệp và chi nhánh đã ghi nhận.
+                Một cơ sở có thể xuất hiện ở cả hai nhóm. Chưa ghi nhận không có nghĩa là không có cơ sở.</p>
+              <p>Một số địa chỉ chỉ mang tính tham khảo. Mã số thuế có thể thuộc công ty chủ quản.</p>
+              <h3>Giao thông</h3>
+              <p>Chiều dài mạng lưới gồm đường bộ, đường sắt, phà và đường đi bộ, xe đạp.
+                Phân tích thị trường chỉ xét đường bộ.</p>
+              <p>Giao thông, địa điểm và doanh nghiệp theo{' '}
+                <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
+                  © OpenStreetMap contributors <ExternalLink size={12} />
+                </a>{' '}qua Geofabrik, ODbL 1.0. Độ phủ khác nhau theo khu vực.</p>
+            </>}
           </>
         )}
       </div>

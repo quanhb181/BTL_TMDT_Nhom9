@@ -28,7 +28,7 @@ export default function Sidebar({ manifest: m, visible, filters, change, toggle,
     <aside className={open ? 'open' : ''}>
       <h2 className="layerTitle">
         <Layers3 size={18} />
-        Lớp dữ liệu <span className="pill">{Object.values(visible).filter(Boolean).length}/6</span>
+        Hiển thị trên bản đồ <span className="pill">{Object.values(visible).filter(Boolean).length}/{Object.keys(layers).length}</span>
         <button className="mobile" onClick={close} aria-label="Đóng bộ lọc">
           <X size={18} />
         </button>
@@ -65,7 +65,7 @@ export default function Sidebar({ manifest: m, visible, filters, change, toggle,
           Bộ lọc
         </h2>
         <Select
-          label="Đơn vị hành chính"
+          label="Khu vực"
           name="ward_code"
           value={filters.ward_code}
           onChange={change}
@@ -82,11 +82,11 @@ export default function Sidebar({ manifest: m, visible, filters, change, toggle,
               .filter((k) => !m.poi_categories || m.poi_categories.includes(k))
               .map((k) => [k, categoryNames[k]]) || []
           }
-          placeholder="Tất cả nhóm POI"
+          placeholder="Tất cả nhóm"
           disabled={!m?.layers.poi.available}
         />
         <Select
-          label="Ngành doanh nghiệp"
+          label="Ngành kinh doanh"
           name="industry"
           value={filters.industry}
           onChange={change}

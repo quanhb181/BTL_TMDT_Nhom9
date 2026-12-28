@@ -1,7 +1,7 @@
-import { Search, X, Layers, ChartNoAxesColumn, SlidersHorizontal, Info } from 'lucide-react'
+import { ChartNoAxesCombined, Search, X, Layers, ChartNoAxesColumn, SlidersHorizontal, Info } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { layers } from '../constants/layers'
-export default function Header({ query, onQuery, results, choose, manifest, help, stats, controls }) {
+export default function Header({ query, onQuery, results, choose, manifest, help, stats, controls, market }) {
   const [open, show] = useState(false)
   const inp = useRef(null)
   return (
@@ -29,7 +29,7 @@ export default function Header({ query, onQuery, results, choose, manifest, help
           ref={inp}
           maxLength="100"
           value={query}
-          placeholder="Tìm xã, phường, địa điểm, tuyến đường…"
+          placeholder="Tìm khu vực, địa điểm, doanh nghiệp, đường…"
           onFocus={() => show(true)}
           onChange={(e) => {
             onQuery(e.target.value)
@@ -55,10 +55,10 @@ export default function Header({ query, onQuery, results, choose, manifest, help
           </button>
         )}
         {open && query.trim() && (
-          <div className="hp-search-results">
+          <div className="hp-search-results" aria-live="polite">
             {results.loading || results.error || !results.value?.length ? (
               <p>
-                {results.error || (results.loading ? 'Đang tìm…' : 'Không có kết quả trong bộ lọc')}
+                {results.error || (results.loading ? 'Đang tìm…' : 'Không tìm thấy kết quả. Thử từ khóa khác hoặc đổi bộ lọc.')}
               </p>
             ) : (
               results.value.map((r) => {
@@ -91,10 +91,14 @@ export default function Header({ query, onQuery, results, choose, manifest, help
         {manifest && (
           <button className={'badge ' + (manifest.is_demo ? 'sample' : '')} onClick={help}>
             <i />
-            {manifest.is_demo ? 'Dữ liệu mẫu' : manifest.wards.length + ' đơn vị'}
+            {manifest.is_demo ? 'Dữ liệu mẫu' : manifest.wards.length + ' khu vực'}
           </button>
         )}
-        <button className="statButton" aria-label="Thống kê" onClick={stats}>
+        <button className="hp-ma-launch" aria-label="Phân tích thị trường"
+          title="Phân tích thị trường" onClick={market}>
+          <ChartNoAxesCombined size={18}/><span>Phân tích thị trường</span>
+        </button>
+        <button className="statButton" aria-label="Thống kê" title="Thống kê" onClick={stats}>
           <ChartNoAxesColumn size={18} />
           <span>Thống kê</span>
         </button>

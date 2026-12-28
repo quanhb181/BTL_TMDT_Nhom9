@@ -1,9 +1,12 @@
 import { useCallback, useMemo, useState, useRef, useEffect } from 'react'
 import { Info } from 'lucide-react'
+import MarketAnalysis from './components/MarketAnalysis'
 import Header from './components/Header'
 import Sidebar from './components/Sidebar'
 import Dashboard, { Dialog } from './components/Dashboard'
 import DetailPanel from './components/DetailPanel'
+import RadiusAnalysis from './components/RadiusAnalysis'
+import { surveyCircle } from './radius'
 import MapView from './map/MapView'
 import { getFeature } from './map/mapAdapter'
 import { useResource } from './services/useResource'
@@ -17,6 +20,8 @@ export default function App() {
   const [filters, filter] = useState({}),
     [visible, setVisible] = useState(defaults),
     [query, type] = useState('')
+  const [market, setMarket] = useState(false)
+  const [survey, setSurvey] = useState(null)
   const [selection, select] = useState(null),
     [focus, setFocus] = useState({ ...home, requestId: 0 })
   const [box, bbox] = useState(''),
@@ -26,6 +31,7 @@ export default function App() {
     lastStale = useRef(0)
   const move = useCallback((item) => setFocus({ ...item, requestId: ++counter.current }), [])
   const refresh = useCallback(() => {
+    setSurvey(null)
     filter({})
     select(null)
     type('')
@@ -38,7 +44,7 @@ export default function App() {
     if (Date.now() - lastStale.current < 1200) return
     lastStale.current = Date.now()
     refresh()
-    notify('Đang đồng bộ phiên bản dữ liệu…')
+    notify('Đang cập nhật dữ liệu…')
   }, [refresh])
   const manifest = useResource('/manifest', {}, null, reload, stale)
   const m = manifest.value,
@@ -101,7 +107,7 @@ export default function App() {
   }, [v])
   useEffect(() => {
     if (selection && data[sourceOf(selection.layerId)] && !chosen) {
-      notify('Đối tượng không còn trong bộ dữ liệu.')
+      notify('Thông tin đã thay đổi. Vui lòng chọn lại.')
       select(null)
     }
   }, [selection, data, chosen])
@@ -133,10 +139,23 @@ export default function App() {
       }))
     if (k === 'ward_code') {
       const w = m.wards.find((w) => w.ward_code === val)
-      move(val ? { layerId: 'wards', featureId: w?.feature_id || val } : home)
+      move(val ? { layerId: 'wards', featureId: w?.feature_id || val, fromFilter: true } : home)
     }
   }
+  function startSurvey(layerId, feature, km = 1) {
+    const center = feature.geometry.coordinates.slice(0, 2)
+    const circle = surveyCircle(center, km)
+    setSurvey({ layerId, feature, km, center, circle })
+    select(null)
+    move({ circle })
+  }
+  function inspect(layerId, feature) {
+    const item = { layerId, featureId: feature.properties.id, surveyFeature: feature }
+    click(item)
+    move(item)
+  }
   function reset() {
+    setSurvey(null)
     filter({})
     type('')
     select(null)
@@ -150,7 +169,8 @@ export default function App() {
   const help = () => dialog('help'),
     showStats = () => dialog('stats')
   return (
-    <main>
+    <>
+    <main inert={market}>
       <Header
         query={query}
         onQuery={type}
@@ -159,6 +179,7 @@ export default function App() {
         manifest={m}
         stats={showStats}
         help={help}
+        market={() => setMarket(true)}
         controls={() => openPanel(true)}
       />
       {panel && (
@@ -175,18 +196,24 @@ export default function App() {
         close={() => openPanel(false)}
       />
       <div className="workspace">
-        <Dashboard stats={stats.value} filters={filters} manifest={m} show={showStats} />
+        <Dashboard error={stats.error || manifest.error} stats={stats.value} filters={filters} manifest={m} show={showStats} />
         <div className="surface">
-          <div className="mapStage">
+          <div className={survey ? "mapStage hp-ra-active" : "mapStage"}>
             <MapView
+              survey={survey}
               visibleLayers={visible}
               dataByLayer={data}
-              selectedFeature={selection}
+              selectedFeature={selection || (ward_code && visible.wards && focus.fromFilter
+                ? focus : null)}
               focusFeature={focus}
-              onFeatureClick={click}
+              onFeatureClick={item => {
+                click(item)
+                if (['wards', 'population'].includes(item.layerId)) move(item)
+              }}
               onMapError={mapError}
               onMapReady={ready}
               onHome={() => {
+                setSurvey(null)
                 select(null)
                 move(home)
               }}
@@ -194,17 +221,33 @@ export default function App() {
               onBounds={bbox}
               isDemo={m?.is_demo}
             />
+            {survey && m && (
+              <RadiusAnalysis
+                key={survey.layerId + ':' + survey.feature.properties.id}
+                survey={survey}
+                manifest={m}
+                stale={stale}
+                start={startSurvey}
+                inspect={inspect}
+                hidden={!!selection}
+                end={() => setSurvey(null)}
+              />
+            )}
             {selection && (
               <DetailPanel
-              item={selection}
-              feature={chosen}
-              manifest={m}
-              stats={stats.loading || stats.error ? null : stats.value}
-              statsLoading={stats.loading}
-              filters={filters}
-              close={() => select(null)}
-              focus={() => move(selection)}
-            />
+                startSurvey={startSurvey}
+                item={selection}
+                feature={chosen}
+                manifest={m}
+                stats={stats.loading || stats.error ? null : stats.value}
+                statsLoading={stats.loading}
+                filters={filters}
+                close={() => {
+                  select(null)
+                  if (survey) move({ circle: survey.circle })
+                }}
+                focus={() => move(selection)}
+              />
             )}
             {(error || mapMessage || message || loading) && (
               <div className="notice" role="status">
@@ -227,7 +270,7 @@ export default function App() {
             )}
           </div>
           {m && !m.is_demo && (
-            <footer className="credit" aria-label="Nguồn các lớp dữ liệu">
+            <footer className="credit" aria-label="Nguồn dữ liệu">
               <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
                 © OpenStreetMap contributors
               </a>
@@ -244,6 +287,7 @@ export default function App() {
           mode={modal}
           stats={stats.value}
           manifest={m}
+          error={stats.error || manifest.error}
           city={data.province?.features[0]?.properties}
           close={() => dialog('')}
           chooseWard={(code) => {
@@ -253,5 +297,10 @@ export default function App() {
         />
       )}
     </main>
+    {market && <MarketAnalysis close={() => {
+      setMarket(false)
+      requestAnimationFrame(() => document.querySelector('.hp-ma-launch')?.focus())
+    }}/>}
+    </>
   )
 }
